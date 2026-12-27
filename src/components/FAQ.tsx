@@ -12,7 +12,7 @@ export default function FAQ() {
           {faqs.map((faq) => (
             <details
               key={faq.question}
-              className="group rounded-xl border border-border bg-background px-6 py-4 open:pb-6"
+              className="group rounded-xl border border-border bg-background px-6 py-4 transition-colors open:border-primary/40 open:pb-6 hover:border-muted/40 open:hover:border-primary/40"
             >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold sm:text-base [&::-webkit-details-marker]:hidden">
                 {faq.question}

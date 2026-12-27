@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import { plans } from "@/data/site";
 
 function CheckIcon() {
@@ -20,59 +23,108 @@ function CheckIcon() {
 }
 
 export default function Pricing() {
+  const [annual, setAnnual] = useState(false);
+
   return (
     <section id="pricing" className="scroll-mt-16 py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+          <h2 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl">
             Pricing that scales with your spend
           </h2>
           <p className="mt-4 text-lg text-muted">
             Every plan includes all three platforms and a 14-day free trial.
           </p>
+
+          <div
+            className="mt-8 inline-flex items-center rounded-full border border-border bg-surface p-1"
+            role="group"
+            aria-label="Billing period"
+          >
+            <button
+              type="button"
+              onClick={() => setAnnual(false)}
+              aria-pressed={!annual}
+              className={`rounded-full px-5 py-2 text-sm font-medium transition-colors ${
+                !annual ? "bg-primary text-white" : "text-muted hover:text-foreground"
+              }`}
+            >
+              Monthly
+            </button>
+            <button
+              type="button"
+              onClick={() => setAnnual(true)}
+              aria-pressed={annual}
+              className={`flex items-center gap-2 rounded-full px-5 py-2 text-sm font-medium transition-colors ${
+                annual ? "bg-primary text-white" : "text-muted hover:text-foreground"
+              }`}
+            >
+              Annual
+              <span
+                className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                  annual ? "bg-white/20 text-white" : "bg-accent/15 text-accent"
+                }`}
+              >
+                −17%
+              </span>
+            </button>
+          </div>
         </div>
 
         <div className="mt-14 grid gap-6 lg:grid-cols-3">
-          {plans.map((plan) => (
-            <article
-              key={plan.name}
-              className={`relative flex flex-col rounded-2xl border p-8 ${
-                plan.highlighted
-                  ? "border-primary bg-surface shadow-xl shadow-primary/10"
-                  : "border-border bg-surface"
-              }`}
-            >
-              {plan.highlighted && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-white">
-                  Most popular
-                </span>
-              )}
-              <h3 className="text-lg font-semibold">{plan.name}</h3>
-              <p className="mt-1 text-sm text-muted">{plan.description}</p>
-              <p className="mt-6">
-                <span className="text-4xl font-bold">{plan.price}</span>
-                <span className="text-sm text-muted">{plan.period}</span>
-              </p>
-              <ul className="mt-8 flex flex-1 flex-col gap-3">
-                {plan.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-2.5 text-sm text-foreground/90">
-                    <CheckIcon />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-              <a
-                href="#demo"
-                className={`mt-8 rounded-xl px-5 py-3 text-center text-sm font-semibold transition ${
+          {plans.map((plan) => {
+            const price = annual ? plan.annualPrice : plan.price;
+            const isCustom = plan.price === "Custom";
+            return (
+              <article
+                key={plan.name}
+                className={`relative flex flex-col rounded-2xl p-8 transition-transform duration-300 hover:-translate-y-1 ${
                   plan.highlighted
-                    ? "bg-primary text-white hover:bg-primary-dark"
-                    : "border border-border hover:border-muted"
+                    ? "gradient-border bg-surface shadow-2xl shadow-primary/15"
+                    : "border border-border bg-surface hover:border-muted/40"
                 }`}
               >
-                {plan.cta}
-              </a>
-            </article>
-          ))}
+                {plan.highlighted && (
+                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-primary to-primary-dark px-3.5 py-1 text-xs font-semibold text-white shadow-md shadow-primary/30">
+                    Most popular
+                  </span>
+                )}
+                <h3 className="text-lg font-semibold">{plan.name}</h3>
+                <p className="mt-1 text-sm text-muted">{plan.description}</p>
+                <p className="mt-6 flex items-baseline gap-1">
+                  <span className="text-4xl font-bold tabular-nums">{price}</span>
+                  {!isCustom && (
+                    <span className="text-sm text-muted">
+                      /month{annual && ", billed annually"}
+                    </span>
+                  )}
+                </p>
+                {!isCustom && annual && (
+                  <p className="mt-1 text-xs font-medium text-accent">
+                    Two months free vs. monthly billing
+                  </p>
+                )}
+                <ul className="mt-8 flex flex-1 flex-col gap-3">
+                  {plan.features.map((feature) => (
+                    <li key={feature} className="flex items-start gap-2.5 text-sm text-foreground/90">
+                      <CheckIcon />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href="#demo"
+                  className={`mt-8 rounded-xl px-5 py-3 text-center text-sm font-semibold transition-all ${
+                    plan.highlighted
+                      ? "bg-gradient-to-r from-primary to-primary-dark text-white shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/35 hover:brightness-110"
+                      : "border border-border hover:border-primary/50 hover:bg-surface-raised"
+                  }`}
+                >
+                  {plan.cta}
+                </a>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

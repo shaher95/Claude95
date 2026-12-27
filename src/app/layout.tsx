@@ -1,5 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
+
+export const viewport: Viewport = {
+  themeColor: "#07070f",
+};
 
 export const metadata: Metadata = {
   title: "AdOrbit | Automate Your Social Ads on Meta, TikTok & Snapchat",
@@ -23,6 +27,12 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full antialiased" data-scroll-behavior="smooth">
       <body className="min-h-full bg-background text-foreground">
+        {/* Marks JS availability so scroll-reveal styles only hide content when they can also reveal it */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('js')",
+          }}
+        />
         {children}
       </body>
     </html>

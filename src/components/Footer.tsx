@@ -34,6 +34,34 @@ export default function Footer() {
               The B2B platform for automating paid social across Meta, TikTok,
               and Snapchat.
             </p>
+            <ul className="mt-5 flex gap-3">
+              {[
+                {
+                  label: "AdOrbit on X",
+                  path: "M13.8 10.6 20.7 3h-1.6l-6 6.6L8.3 3H3l7.2 10.1L3 21h1.6l6.3-7 5 7H21l-7.2-10.4Zm-2.2 2.5-.7-1L5.2 4.2h2.5l4.7 6.5.7 1 6.1 8.5h-2.5l-5.1-7.1Z",
+                },
+                {
+                  label: "AdOrbit on LinkedIn",
+                  path: "M6.5 8.8v11H3V8.8h3.5ZM6.7 5.3a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM21 13.4v6.4h-3.5v-6c0-1.5-.6-2.5-2-2.5-1 0-1.7.7-2 1.4-.1.2-.1.6-.1.9v6.2H9.9v-11h3.5v1.5c.5-.7 1.3-1.8 3.2-1.8 2.3 0 4.4 1.5 4.4 4.9Z",
+                },
+                {
+                  label: "AdOrbit on YouTube",
+                  path: "M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.3 5 12 5 12 5s-6.3 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.7 2 12 2 12s0 3.3.4 4.8c.2.9.9 1.6 1.8 1.8 1.5.4 7.8.4 7.8.4s6.3 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.5.4-4.8.4-4.8s0-3.3-.4-4.8ZM10 15V9l5.2 3L10 15Z",
+                },
+              ].map((social) => (
+                <li key={social.label}>
+                  <a
+                    href="#"
+                    aria-label={social.label}
+                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted transition-colors hover:border-primary/50 hover:bg-surface-raised hover:text-foreground"
+                  >
+                    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
+                      <path d={social.path} />
+                    </svg>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {columns.map((column) => (

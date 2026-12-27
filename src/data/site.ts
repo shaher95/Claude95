@@ -127,6 +127,7 @@ export const testimonials = [
 export type Plan = {
   name: string;
   price: string;
+  annualPrice: string;
   period: string;
   description: string;
   features: string[];
@@ -138,6 +139,7 @@ export const plans: Plan[] = [
   {
     name: "Starter",
     price: "$249",
+    annualPrice: "$207",
     period: "/month",
     description: "For in-house teams getting started with automation.",
     features: [
@@ -153,6 +155,7 @@ export const plans: Plan[] = [
   {
     name: "Growth",
     price: "$649",
+    annualPrice: "$541",
     period: "/month",
     description: "For scaling brands and small agencies.",
     features: [
@@ -169,6 +172,7 @@ export const plans: Plan[] = [
   {
     name: "Enterprise",
     price: "Custom",
+    annualPrice: "Custom",
     period: "",
     description: "For agencies and brands with serious volume.",
     features: [
