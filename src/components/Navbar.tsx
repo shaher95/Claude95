@@ -55,18 +55,18 @@ export default function Navbar() {
         </ul>
 
         <div className="hidden items-center gap-3 md:flex">
-          <a
-            href="#demo"
+          <Link
+            href="/login"
             className="rounded-lg px-4 py-2 text-sm font-medium text-muted transition-colors hover:text-foreground"
           >
-            Book a demo
-          </a>
-          <a
-            href="#demo"
+            Log in
+          </Link>
+          <Link
+            href="/signup"
             className="rounded-lg bg-gradient-to-r from-primary to-primary-dark px-4 py-2 text-sm font-semibold text-white shadow-md shadow-primary/25 transition-all hover:shadow-lg hover:shadow-primary/35 hover:brightness-110"
           >
             Start free trial
-          </a>
+          </Link>
         </div>
 
         <button
@@ -101,13 +101,20 @@ export default function Navbar() {
               </li>
             ))}
           </ul>
-          <a
-            href="#demo"
+          <Link
+            href="/signup"
             className="mt-3 block rounded-lg bg-gradient-to-r from-primary to-primary-dark px-4 py-3 text-center text-sm font-semibold text-white hover:brightness-110"
             onClick={() => setOpen(false)}
           >
             Start free trial
-          </a>
+          </Link>
+          <Link
+            href="/login"
+            className="mt-2 block rounded-lg border border-border px-4 py-2.5 text-center text-sm font-medium text-muted hover:text-foreground"
+            onClick={() => setOpen(false)}
+          >
+            Log in
+          </Link>
         </div>
       )}
     </header>

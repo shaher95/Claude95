@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { trustedBy } from "@/data/site";
 import DashboardPreview from "./DashboardPreview";
 
@@ -38,15 +39,15 @@ export default function Hero() {
           </p>
 
           <div className="animate-fade-in-up mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row [animation-delay:200ms]">
-            <a
-              href="#demo"
+            <Link
+              href="/signup"
               className="group w-full rounded-xl bg-gradient-to-r from-primary to-primary-dark px-8 py-3.5 text-base font-semibold text-white shadow-lg shadow-primary/30 transition-all hover:shadow-xl hover:shadow-primary/40 hover:brightness-110 sm:w-auto"
             >
               Start 14-day free trial
               <span className="ml-2 inline-block transition-transform group-hover:translate-x-0.5" aria-hidden="true">
                 →
               </span>
-            </a>
+            </Link>
             <a
               href="#how-it-works"
               className="w-full rounded-xl border border-border bg-surface/80 px-8 py-3.5 text-base font-semibold backdrop-blur transition-colors hover:border-primary/50 hover:bg-surface-raised sm:w-auto"

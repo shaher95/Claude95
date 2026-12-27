@@ -113,7 +113,7 @@ export default function Pricing() {
                   ))}
                 </ul>
                 <a
-                  href="#demo"
+                  href={plan.cta.toLowerCase().includes("trial") ? "/signup" : "#demo"}
                   className={`mt-8 rounded-xl px-5 py-3 text-center text-sm font-semibold transition-all ${
                     plan.highlighted
                       ? "bg-gradient-to-r from-primary to-primary-dark text-white shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/35 hover:brightness-110"

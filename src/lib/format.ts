@@ -1,0 +1,40 @@
+export function fmtMoney(value: number, decimals = 0): string {
+  return value.toLocaleString("en-US", {
+    style: "currency",
+    currency: "USD",
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  });
+}
+
+export function fmtInt(value: number): string {
+  return value.toLocaleString("en-US");
+}
+
+export function fmtDelta(pct: number | null, invert = false): { text: string; good: boolean } | null {
+  if (pct === null || !isFinite(pct)) return null;
+  const good = invert ? pct <= 0 : pct >= 0;
+  const sign = pct >= 0 ? "+" : "−";
+  return { text: `${sign}${Math.abs(pct).toFixed(1)}%`, good };
+}
+
+export function trialStatus(
+  createdAtUtc: string,
+  trialDays: number
+): { daysLeft: number; progress: number } {
+  const startedAt = new Date(`${createdAtUtc.replace(" ", "T")}Z`).getTime();
+  const elapsedDays = Math.floor((Date.now() - startedAt) / 86400_000);
+  return {
+    daysLeft: Math.max(0, trialDays - elapsedDays),
+    progress: Math.min(100, (elapsedDays / trialDays) * 100),
+  };
+}
+
+export function timeAgo(iso: string): string {
+  const diffMs = Date.now() - new Date(iso).getTime();
+  const mins = Math.max(1, Math.round(diffMs / 60000));
+  if (mins < 60) return `${mins}m ago`;
+  const hours = Math.round(mins / 60);
+  if (hours < 24) return `${hours}h ago`;
+  return `${Math.round(hours / 24)}d ago`;
+}
