@@ -29,10 +29,12 @@ const KIND_DOTS: Record<string, string> = {
 
 export default async function OverviewPage() {
   const user = (await getSessionUser())!;
-  const kpis = getKpis(user.workspaceId);
-  const trend = getTrend(user.workspaceId);
-  const split = getPlatformSplit(user.workspaceId);
-  const log = getLog(user.workspaceId, 8);
+  const [kpis, trend, split, log] = await Promise.all([
+    getKpis(user.workspaceId),
+    getTrend(user.workspaceId),
+    getPlatformSplit(user.workspaceId),
+    getLog(user.workspaceId, 8),
+  ]);
 
   const cards = [
     { label: "Spend (7d)", value: fmtMoney(kpis.spend), delta: <Delta pct={kpis.spendDelta} /> },

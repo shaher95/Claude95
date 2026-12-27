@@ -1,4 +1,4 @@
-import { getDb } from "./db";
+import { nowIso, type Stmt } from "./db";
 
 /** Deterministic PRNG so each workspace gets stable, plausible demo data. */
 function mulberry32(seed: number) {
@@ -19,6 +19,22 @@ function hashStr(s: string): number {
     h = Math.imul(h, 16777619);
   }
   return h >>> 0;
+}
+
+/** Multi-row INSERT: values is an array of rows (equal length). */
+function insertStmt(table: string, columns: string[], rows: unknown[][]): Stmt {
+  const params: unknown[] = [];
+  const tuples = rows.map((row) => {
+    const placeholders = row.map((value) => {
+      params.push(value);
+      return `$${params.length}`;
+    });
+    return `(${placeholders.join(",")})`;
+  });
+  return {
+    text: `INSERT INTO ${table} (${columns.join(",")}) VALUES ${tuples.join(",")}`,
+    params,
+  };
 }
 
 type CampaignSeed = {
@@ -67,31 +83,33 @@ const LOG_TEMPLATES = [
   { platform: "meta", kind: "rotate", message: "Queued 3 fresh statics from “April-Batch” into “Prospecting-US”" },
 ] as const;
 
-export function seedWorkspace(workspaceId: string) {
-  const db = getDb();
+/** Build the demo-data INSERT statements for a fresh workspace. */
+export function buildSeedStatements(workspaceId: string): Stmt[] {
   const rand = mulberry32(hashStr(workspaceId));
+  const stmts: Stmt[] = [];
+  const createdAt = nowIso();
 
-  const insertConn = db.prepare(
-    "INSERT INTO ad_connections (id, workspace_id, platform, status) VALUES (?, ?, ?, 'demo')"
-  );
-  for (const platform of ["meta", "tiktok", "snapchat"]) {
-    insertConn.run(crypto.randomUUID(), workspaceId, platform);
-  }
-
-  const insertCampaign = db.prepare(
-    `INSERT INTO campaigns (id, workspace_id, platform, name, status, daily_budget_cents, target_cpa_cents)
-     VALUES (?, ?, ?, ?, ?, ?, ?)`
-  );
-  const insertMetric = db.prepare(
-    `INSERT INTO metrics_daily (campaign_id, date, spend_cents, impressions, clicks, conversions, revenue_cents)
-     VALUES (?, ?, ?, ?, ?, ?, ?)`
+  stmts.push(
+    insertStmt(
+      "ad_connections",
+      ["id", "workspace_id", "platform", "status", "connected_at"],
+      ["meta", "tiktok", "snapchat"].map((platform) => [
+        crypto.randomUUID(), workspaceId, platform, "demo", createdAt,
+      ])
+    )
   );
 
+  const campaignRows: unknown[][] = [];
+  const metricRows: unknown[][] = [];
   const DAYS = 30;
   const today = new Date();
+
   for (const c of CAMPAIGNS) {
     const id = crypto.randomUUID();
-    insertCampaign.run(id, workspaceId, c.platform, c.name, c.status, Math.round(c.budget * 100), Math.round(c.targetCpa * 100));
+    campaignRows.push([
+      id, workspaceId, c.platform, c.name, c.status,
+      Math.round(c.budget * 100), Math.round(c.targetCpa * 100),
+    ]);
 
     // Mild upward performance drift so the 7-day deltas read positive
     for (let d = DAYS - 1; d >= 0; d--) {
@@ -110,38 +128,49 @@ export function seedWorkspace(workspaceId: string) {
       const conversions = Math.max(0, Math.round(clicks * c.cvr * drift * (0.75 + rand() * 0.5)));
       const revenue = conversions * c.aov * (0.9 + rand() * 0.25);
 
-      insertMetric.run(
-        id,
-        iso,
-        Math.round(spend * 100),
-        impressions,
-        clicks,
-        conversions,
-        Math.round(revenue * 100)
-      );
+      metricRows.push([
+        id, iso, Math.round(spend * 100), impressions, clicks,
+        conversions, Math.round(revenue * 100),
+      ]);
     }
   }
 
-  const insertRule = db.prepare(
-    `INSERT INTO rules (id, workspace_id, name, platform, metric, operator, threshold, window_days, action, mode, enabled, last_triggered_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)`
+  stmts.push(
+    insertStmt(
+      "campaigns",
+      ["id", "workspace_id", "platform", "name", "status", "daily_budget_cents", "target_cpa_cents"],
+      campaignRows
+    ),
+    insertStmt(
+      "metrics_daily",
+      ["campaign_id", "date", "spend_cents", "impressions", "clicks", "conversions", "revenue_cents"],
+      metricRows
+    )
   );
-  for (const [i, r] of RULES.entries()) {
-    const triggered = new Date(today);
-    triggered.setHours(triggered.getHours() - (3 + i * 9));
-    insertRule.run(
-      crypto.randomUUID(), workspaceId, r.name, r.platform, r.metric, r.operator,
-      r.threshold, r.window, r.action, r.mode, triggered.toISOString()
-    );
-  }
 
-  const insertLog = db.prepare(
-    `INSERT INTO automation_log (id, workspace_id, platform, kind, message, created_at)
-     VALUES (?, ?, ?, ?, ?, ?)`
+  stmts.push(
+    insertStmt(
+      "rules",
+      ["id", "workspace_id", "name", "platform", "metric", "operator", "threshold", "window_days", "action", "mode", "enabled", "last_triggered_at", "created_at"],
+      RULES.map((r, i) => {
+        const triggered = new Date(today);
+        triggered.setHours(triggered.getHours() - (3 + i * 9));
+        return [
+          crypto.randomUUID(), workspaceId, r.name, r.platform, r.metric, r.operator,
+          r.threshold, r.window, r.action, r.mode, 1, triggered.toISOString(), createdAt,
+        ];
+      })
+    ),
+    insertStmt(
+      "automation_log",
+      ["id", "workspace_id", "platform", "kind", "message", "created_at"],
+      LOG_TEMPLATES.map((entry, i) => {
+        const at = new Date(today);
+        at.setMinutes(at.getMinutes() - Math.round(8 + i * (170 + rand() * 160)));
+        return [crypto.randomUUID(), workspaceId, entry.platform, entry.kind, entry.message, at.toISOString()];
+      })
+    )
   );
-  for (const [i, entry] of LOG_TEMPLATES.entries()) {
-    const at = new Date(today);
-    at.setMinutes(at.getMinutes() - Math.round(8 + i * (170 + rand() * 160)));
-    insertLog.run(crypto.randomUUID(), workspaceId, entry.platform, entry.kind, entry.message, at.toISOString());
-  }
+
+  return stmts;
 }

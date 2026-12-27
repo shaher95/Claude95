@@ -1,5 +1,5 @@
 import { getSessionUser } from "@/lib/auth";
-import { getRules } from "@/lib/queries";
+import { getRules, type Rule } from "@/lib/queries";
 import { toggleRule, deleteRule } from "@/lib/actions/rules";
 import { timeAgo } from "@/lib/format";
 import RuleForm from "@/components/dashboard/RuleForm";
@@ -20,7 +20,7 @@ const ACTION_LABELS: Record<string, string> = {
   notify: "notify the team",
 };
 
-function describe(rule: ReturnType<typeof getRules>[number]): string {
+function describe(rule: Rule): string {
   const scope = rule.platform
     ? rule.platform === "meta" ? "Meta" : rule.platform === "tiktok" ? "TikTok" : "Snapchat"
     : "All platforms";
@@ -30,7 +30,7 @@ function describe(rule: ReturnType<typeof getRules>[number]): string {
 
 export default async function RulesPage() {
   const user = (await getSessionUser())!;
-  const rules = getRules(user.workspaceId);
+  const rules = await getRules(user.workspaceId);
 
   return (
     <div className="flex flex-col gap-6">

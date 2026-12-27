@@ -28,7 +28,7 @@ const PLATFORM_META: Record<
 
 export default async function ConnectionsPage() {
   const user = (await getSessionUser())!;
-  const connections = getConnections(user.workspaceId);
+  const connections = await getConnections(user.workspaceId);
 
   return (
     <div className="flex flex-col gap-6">

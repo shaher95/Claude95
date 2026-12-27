@@ -22,7 +22,11 @@ export function trialStatus(
   createdAtUtc: string,
   trialDays: number
 ): { daysLeft: number; progress: number } {
-  const startedAt = new Date(`${createdAtUtc.replace(" ", "T")}Z`).getTime();
+  // Accepts full ISO strings and legacy "YYYY-MM-DD HH:MM:SS" UTC values.
+  const normalized = createdAtUtc.includes("T")
+    ? createdAtUtc
+    : `${createdAtUtc.replace(" ", "T")}Z`;
+  const startedAt = new Date(normalized).getTime();
   const elapsedDays = Math.floor((Date.now() - startedAt) / 86400_000);
   return {
     daysLeft: Math.max(0, trialDays - elapsedDays),

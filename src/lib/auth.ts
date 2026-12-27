@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import { cookies } from "next/headers";
 import bcrypt from "bcryptjs";
-import { dataDir, getDb } from "./db";
+import { dataDir, qOne } from "./db";
 
 export const SESSION_COOKIE = "adorbit_session";
 const SESSION_DAYS = 30;
@@ -89,17 +89,16 @@ export async function getSessionUser(): Promise<SessionUser | null> {
   const store = await cookies();
   const userId = verifySessionToken(store.get(SESSION_COOKIE)?.value);
   if (!userId) return null;
-  const row = getDb()
-    .prepare(
-      `SELECT u.id, u.email, u.name,
-              w.id AS workspaceId, w.name AS workspaceName, w.plan,
-              w.created_at AS workspaceCreatedAt
-         FROM users u
-         JOIN workspace_members m ON m.user_id = u.id
-         JOIN workspaces w ON w.id = m.workspace_id
-        WHERE u.id = ?`
-    )
-    .get(userId) as SessionUser | undefined;
+  const row = await qOne<SessionUser>(
+    `SELECT u.id, u.email, u.name,
+            w.id AS "workspaceId", w.name AS "workspaceName", w.plan,
+            w.created_at AS "workspaceCreatedAt"
+       FROM users u
+       JOIN workspace_members m ON m.user_id = u.id
+       JOIN workspaces w ON w.id = m.workspace_id
+      WHERE u.id = $1`,
+    [userId]
+  );
   return row ?? null;
 }
 

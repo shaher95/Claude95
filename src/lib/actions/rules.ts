@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { getSessionUser } from "@/lib/auth";
-import { getDb } from "@/lib/db";
+import { nowIso, q } from "@/lib/db";
 
 export type RuleFormState = { error: string } | null;
 
@@ -35,12 +35,11 @@ export async function createRule(_prev: RuleFormState, formData: FormData): Prom
 
   const platform = PLATFORMS.has(platformRaw) ? platformRaw : null;
 
-  getDb()
-    .prepare(
-      `INSERT INTO rules (id, workspace_id, name, platform, metric, operator, threshold, window_days, action, mode, enabled)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)`
-    )
-    .run(crypto.randomUUID(), user.workspaceId, name, platform, metric, operator, threshold, windowDays, action, mode);
+  await q(
+    `INSERT INTO rules (id, workspace_id, name, platform, metric, operator, threshold, window_days, action, mode, enabled, created_at)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, 1, $11)`,
+    [crypto.randomUUID(), user.workspaceId, name, platform, metric, operator, threshold, windowDays, action, mode, nowIso()]
+  );
 
   revalidatePath("/dashboard/rules");
   return null;
@@ -50,9 +49,7 @@ export async function toggleRule(formData: FormData) {
   const user = await getSessionUser();
   if (!user) return;
   const id = String(formData.get("id") ?? "");
-  getDb()
-    .prepare("UPDATE rules SET enabled = 1 - enabled WHERE id = ? AND workspace_id = ?")
-    .run(id, user.workspaceId);
+  await q("UPDATE rules SET enabled = 1 - enabled WHERE id = $1 AND workspace_id = $2", [id, user.workspaceId]);
   revalidatePath("/dashboard/rules");
 }
 
@@ -60,8 +57,6 @@ export async function deleteRule(formData: FormData) {
   const user = await getSessionUser();
   if (!user) return;
   const id = String(formData.get("id") ?? "");
-  getDb()
-    .prepare("DELETE FROM rules WHERE id = ? AND workspace_id = ?")
-    .run(id, user.workspaceId);
+  await q("DELETE FROM rules WHERE id = $1 AND workspace_id = $2", [id, user.workspaceId]);
   revalidatePath("/dashboard/rules");
 }

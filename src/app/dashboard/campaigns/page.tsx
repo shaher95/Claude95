@@ -11,7 +11,7 @@ const PLATFORM_ICON_CLASS: Record<string, string> = {
 
 export default async function CampaignsPage() {
   const user = (await getSessionUser())!;
-  const campaigns = getCampaigns(user.workspaceId);
+  const campaigns = await getCampaigns(user.workspaceId);
 
   return (
     <div className="flex flex-col gap-6">

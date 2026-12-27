@@ -1,7 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { getDb } from "@/lib/db";
+import { nowIso, qOne, runBatch, type Stmt } from "@/lib/db";
 import {
   clearSessionCookie,
   getSessionUser,
@@ -9,7 +9,7 @@ import {
   setSessionCookie,
   verifyPassword,
 } from "@/lib/auth";
-import { seedWorkspace } from "@/lib/seed";
+import { buildSeedStatements } from "@/lib/seed";
 
 export type AuthState = { error: string } | null;
 
@@ -25,28 +25,35 @@ export async function signup(_prev: AuthState, formData: FormData): Promise<Auth
   if (!EMAIL_RE.test(email)) return { error: "Please enter a valid work email." };
   if (password.length < 8) return { error: "Password must be at least 8 characters." };
 
-  const db = getDb();
-  const existing = db.prepare("SELECT id FROM users WHERE email = ?").get(email);
+  const existing = await qOne("SELECT id FROM users WHERE email = $1", [email]);
   if (existing) return { error: "An account with this email already exists. Try logging in." };
 
   const userId = crypto.randomUUID();
   const workspaceId = crypto.randomUUID();
   const workspaceName = company || `${name.split(" ")[0]}'s workspace`;
+  const createdAt = nowIso();
 
-  db.exec("BEGIN");
+  const stmts: Stmt[] = [
+    {
+      text: "INSERT INTO users (id, email, name, password_hash, created_at) VALUES ($1, $2, $3, $4, $5)",
+      params: [userId, email, name, hashPassword(password), createdAt],
+    },
+    {
+      text: "INSERT INTO workspaces (id, name, plan, created_at) VALUES ($1, $2, 'growth-trial', $3)",
+      params: [workspaceId, workspaceName, createdAt],
+    },
+    {
+      text: "INSERT INTO workspace_members (workspace_id, user_id, role) VALUES ($1, $2, 'owner')",
+      params: [workspaceId, userId],
+    },
+    ...buildSeedStatements(workspaceId),
+  ];
+
   try {
-    db.prepare("INSERT INTO users (id, email, name, password_hash) VALUES (?, ?, ?, ?)").run(
-      userId, email, name, hashPassword(password)
-    );
-    db.prepare("INSERT INTO workspaces (id, name) VALUES (?, ?)").run(workspaceId, workspaceName);
-    db.prepare(
-      "INSERT INTO workspace_members (workspace_id, user_id, role) VALUES (?, ?, 'owner')"
-    ).run(workspaceId, userId);
-    seedWorkspace(workspaceId);
-    db.exec("COMMIT");
+    await runBatch(stmts);
   } catch (err) {
-    db.exec("ROLLBACK");
-    throw err;
+    console.error("signup failed:", err);
+    return { error: "Could not create the account. If you already signed up, try logging in." };
   }
 
   await setSessionCookie(userId);
@@ -57,9 +64,10 @@ export async function login(_prev: AuthState, formData: FormData): Promise<AuthS
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const password = String(formData.get("password") ?? "");
 
-  const user = getDb()
-    .prepare("SELECT id, password_hash AS passwordHash FROM users WHERE email = ?")
-    .get(email) as { id: string; passwordHash: string } | undefined;
+  const user = await qOne<{ id: string; passwordHash: string }>(
+    `SELECT id, password_hash AS "passwordHash" FROM users WHERE email = $1`,
+    [email]
+  );
 
   if (!user || !verifyPassword(password, user.passwordHash)) {
     return { error: "Incorrect email or password." };
