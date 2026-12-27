@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import { cookies } from "next/headers";
 import bcrypt from "bcryptjs";
-import { getDb } from "./db";
+import { dataDir, getDb } from "./db";
 
 export const SESSION_COOKIE = "adorbit_session";
 const SESSION_DAYS = 30;
@@ -12,8 +12,9 @@ const SESSION_DAYS = 30;
 function secret(): Buffer {
   if (process.env.AUTH_SECRET) return Buffer.from(process.env.AUTH_SECRET, "utf8");
   // Dev/self-host fallback: persist a random secret next to the database so
-  // sessions survive restarts without requiring configuration.
-  const dir = process.env.ADORBIT_DATA_DIR ?? path.join(process.cwd(), ".data");
+  // sessions survive restarts without requiring configuration. On serverless,
+  // set AUTH_SECRET so sessions stay valid across instances.
+  const dir = dataDir();
   const file = path.join(dir, "auth-secret");
   try {
     return readFileSync(file);

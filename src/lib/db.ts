@@ -1,6 +1,20 @@
 import { DatabaseSync } from "node:sqlite";
 import { mkdirSync } from "node:fs";
+import os from "node:os";
 import path from "node:path";
+
+/**
+ * Where the SQLite file and auth secret live. On serverless hosts the
+ * project directory is read-only, so fall back to the OS temp dir there
+ * (ephemeral: fine for the demo, swapped for Postgres in production).
+ */
+export function dataDir(): string {
+  if (process.env.ADORBIT_DATA_DIR) return process.env.ADORBIT_DATA_DIR;
+  if (process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME) {
+    return path.join(os.tmpdir(), "adorbit-data");
+  }
+  return path.join(process.cwd(), ".data");
+}
 
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS users (
@@ -84,7 +98,7 @@ CREATE INDEX IF NOT EXISTS idx_log_ws ON automation_log(workspace_id, created_at
 `;
 
 function open(): DatabaseSync {
-  const dir = process.env.ADORBIT_DATA_DIR ?? path.join(process.cwd(), ".data");
+  const dir = dataDir();
   mkdirSync(dir, { recursive: true });
   const db = new DatabaseSync(path.join(dir, "adorbit.db"));
   db.exec("PRAGMA journal_mode = WAL");
