@@ -28,15 +28,15 @@ export default function Hero() {
           </p>
 
           <h1 className="animate-fade-in-up text-4xl font-bold tracking-tight text-balance sm:text-6xl sm:leading-[1.08]">
-            Stop babysitting your ads.{" "}
-            <span className="text-gradient">Start outperforming them.</span>
+            Every ad dollar goes{" "}
+            <span className="text-gradient">where it converts.</span>
           </h1>
 
           <p className="animate-fade-in-up mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted [animation-delay:100ms]">
-            AdOrbit runs your Meta, TikTok & Snapchat campaigns 24/7 — shifting
-            budget to winners every hour, rotating creatives before they
-            fatigue, and pausing losers the moment they slip past target. You
-            set the goal. It does the grind.
+            AdOrbit watches your Meta, TikTok & Snapchat campaigns nonstop and
+            rebalances budget toward winning ads every hour — automatically,
+            inside guardrails you set. No more spend burning on ads that
+            stopped working.
           </p>
 
           <div className="animate-fade-in-up mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row [animation-delay:200ms]">
