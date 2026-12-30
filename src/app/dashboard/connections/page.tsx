@@ -1,5 +1,6 @@
 import { getSessionUser } from "@/lib/auth";
 import { getConnections } from "@/lib/queries";
+import { timeAgo } from "@/lib/format";
 import PlatformIcon from "@/components/PlatformIcon";
 
 const PLATFORM_META: Record<
@@ -67,6 +68,9 @@ export default async function ConnectionsPage() {
                 </div>
               </div>
               <p className="mt-4 flex-1 text-sm leading-relaxed text-muted">{meta.blurb}</p>
+              <p className="mt-3 text-xs text-muted/80 tabular-nums">
+                Demo data seeded {timeAgo(connection.connectedAt)}
+              </p>
               <button
                 type="button"
                 disabled

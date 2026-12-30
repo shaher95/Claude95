@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Platforms from "@/components/Platforms";
+import RuleTicker from "@/components/RuleTicker";
 import Features from "@/components/Features";
 import HowItWorks from "@/components/HowItWorks";
 import Testimonials from "@/components/Testimonials";
@@ -16,6 +17,7 @@ export default function Home() {
       <main>
         <Hero />
         <Platforms />
+        <RuleTicker />
         <Features />
         <HowItWorks />
         <Testimonials />

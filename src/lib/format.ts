@@ -34,6 +34,13 @@ export function trialStatus(
   };
 }
 
+/** Human threshold for a rule, matching how each metric is measured. */
+export function fmtThreshold(metric: string, value: number): string {
+  if (metric === "spend") return `${fmtMoney(value)}/day`;
+  if (metric === "frequency") return value.toLocaleString("en-US", { maximumFractionDigits: 1 });
+  return `${value.toLocaleString("en-US", { maximumFractionDigits: 2 })}×`;
+}
+
 export function timeAgo(iso: string): string {
   const diffMs = Date.now() - new Date(iso).getTime();
   const mins = Math.max(1, Math.round(diffMs / 60000));

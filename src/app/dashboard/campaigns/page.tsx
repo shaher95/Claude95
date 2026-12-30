@@ -9,9 +9,31 @@ const PLATFORM_ICON_CLASS: Record<string, string> = {
   snapchat: "text-snapchat",
 };
 
+const PLATFORM_CHIP_CLASS: Record<string, string> = {
+  meta: "bg-meta/15",
+  tiktok: "bg-tiktok/15",
+  snapchat: "bg-snapchat/10",
+};
+
 export default async function CampaignsPage() {
   const user = (await getSessionUser())!;
   const campaigns = await getCampaigns(user.workspaceId);
+
+  const active = campaigns.filter((c) => c.status === "active").length;
+  const totalSpend = campaigns.reduce((sum, c) => sum + c.spend, 0);
+  const totalConv = campaigns.reduce((sum, c) => sum + c.conversions, 0);
+  const overTarget = campaigns.filter((c) => c.cpa !== null && c.cpa > c.targetCpa).length;
+
+  const summary = [
+    { label: "Active campaigns", value: `${active} / ${campaigns.length}` },
+    { label: "Spend · 30d", value: fmtMoney(totalSpend) },
+    { label: "Conversions · 30d", value: fmtInt(totalConv) },
+    {
+      label: "Over CPA target",
+      value: String(overTarget),
+      tone: overTarget > 0 ? "text-danger" : "text-accent",
+    },
+  ];
 
   return (
     <div className="flex flex-col gap-6">
@@ -20,6 +42,15 @@ export default async function CampaignsPage() {
         <p className="mt-1 text-sm text-muted">
           All platforms, last 30 days. CPA is colored against each campaign&apos;s target.
         </p>
+      </div>
+
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {summary.map((item) => (
+          <div key={item.label} className="rounded-xl border border-border bg-surface px-4 py-3.5">
+            <p className="text-[11px] font-medium tracking-wide text-muted uppercase">{item.label}</p>
+            <p className={`mt-1 text-xl font-bold tabular-nums ${item.tone ?? ""}`}>{item.value}</p>
+          </div>
+        ))}
       </div>
 
       <div className="overflow-x-auto rounded-2xl border border-border bg-surface">
@@ -42,10 +73,14 @@ export default async function CampaignsPage() {
                 <tr key={campaign.id} className="transition-colors hover:bg-surface-raised/50">
                   <td className="px-5 py-3.5">
                     <span className="flex items-center gap-2.5 font-medium">
-                      <PlatformIcon
-                        platform={campaign.platform}
-                        className={`h-4 w-4 shrink-0 ${PLATFORM_ICON_CLASS[campaign.platform]}`}
-                      />
+                      <span
+                        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${PLATFORM_CHIP_CLASS[campaign.platform]}`}
+                      >
+                        <PlatformIcon
+                          platform={campaign.platform}
+                          className={`h-4 w-4 ${PLATFORM_ICON_CLASS[campaign.platform]}`}
+                        />
+                      </span>
                       {campaign.name}
                     </span>
                   </td>
@@ -79,8 +114,22 @@ export default async function CampaignsPage() {
                       / {fmtMoney(campaign.targetCpa)}
                     </span>
                   </td>
-                  <td className="px-5 py-3.5 text-right font-medium tabular-nums">
-                    {campaign.roas !== null ? `${campaign.roas.toFixed(1)}×` : "—"}
+                  <td className="px-5 py-3.5 text-right">
+                    {campaign.roas !== null ? (
+                      <span
+                        className={`inline-block rounded-full px-2 py-0.5 text-xs font-bold tabular-nums ${
+                          campaign.roas >= 2.5
+                            ? "bg-accent/10 text-accent"
+                            : campaign.roas >= 1
+                              ? "bg-surface-raised text-foreground/90"
+                              : "bg-danger/10 text-danger"
+                        }`}
+                      >
+                        {campaign.roas.toFixed(1)}×
+                      </span>
+                    ) : (
+                      <span className="text-muted">—</span>
+                    )}
                   </td>
                 </tr>
               );

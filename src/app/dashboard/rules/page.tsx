@@ -1,8 +1,9 @@
 import { getSessionUser } from "@/lib/auth";
 import { getRules, type Rule } from "@/lib/queries";
 import { toggleRule, deleteRule } from "@/lib/actions/rules";
-import { timeAgo } from "@/lib/format";
+import { fmtThreshold, timeAgo } from "@/lib/format";
 import RuleForm from "@/components/dashboard/RuleForm";
+import PlatformIcon from "@/components/PlatformIcon";
 
 const METRIC_LABELS: Record<string, string> = {
   cpa: "CPA vs target",
@@ -10,6 +11,14 @@ const METRIC_LABELS: Record<string, string> = {
   ctr: "CTR vs baseline",
   spend: "daily spend",
   frequency: "frequency",
+};
+
+const METRIC_ICONS: Record<string, string> = {
+  cpa: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-4a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0-4a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z",
+  roas: "M4 17l5-6 4 3 6-8m-4.5 0H19v4.5",
+  ctr: "m9 9 10.5 4-4.5 1.5L13.5 19 9 9Zm-5-5 2 2m3-4v3M4 9h3",
+  spend: "M12 4v16m4.2-13.2c-.8-1-2.3-1.6-4.2-1.6-2.5 0-4.4 1.1-4.4 2.8 0 3.9 8.8 2 8.8 6.1 0 1.8-1.9 2.9-4.4 2.9-2 0-3.6-.7-4.4-1.7",
+  frequency: "M17 3v6h-6m-5 12v-6h6M19.5 9A8 8 0 0 0 6 6.5M4.5 15A8 8 0 0 0 18 17.5",
 };
 
 const ACTION_LABELS: Record<string, string> = {
@@ -20,12 +29,15 @@ const ACTION_LABELS: Record<string, string> = {
   notify: "notify the team",
 };
 
+const PLATFORM_LABEL: Record<string, { label: string; color: string }> = {
+  meta: { label: "Meta", color: "text-meta" },
+  tiktok: { label: "TikTok", color: "text-tiktok" },
+  snapchat: { label: "Snapchat", color: "text-snapchat" },
+};
+
 function describe(rule: Rule): string {
-  const scope = rule.platform
-    ? rule.platform === "meta" ? "Meta" : rule.platform === "tiktok" ? "TikTok" : "Snapchat"
-    : "All platforms";
   const dir = rule.operator === ">" ? "above" : "below";
-  return `${scope} · when ${METRIC_LABELS[rule.metric] ?? rule.metric} is ${dir} ${rule.threshold}× for ${rule.windowDays}d → ${ACTION_LABELS[rule.action] ?? rule.action}`;
+  return `When ${METRIC_LABELS[rule.metric] ?? rule.metric} is ${dir} ${fmtThreshold(rule.metric, rule.threshold)} for ${rule.windowDays}d → ${ACTION_LABELS[rule.action] ?? rule.action}`;
 }
 
 export default async function RulesPage() {
@@ -50,6 +62,20 @@ export default async function RulesPage() {
               rule.enabled ? "border-border" : "border-border/60 opacity-60"
             }`}
           >
+            <span
+              className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary/20 to-accent/10 text-primary-light ring-1 ring-primary/20 sm:flex"
+              aria-hidden="true"
+            >
+              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none">
+                <path
+                  d={METRIC_ICONS[rule.metric] ?? METRIC_ICONS.cpa}
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
                 <h2 className="font-semibold">{rule.name}</h2>
@@ -61,6 +87,19 @@ export default async function RulesPage() {
                   }`}
                 >
                   {rule.mode === "auto" ? "Auto" : "Suggest"}
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-2 py-0.5 text-[11px] font-medium text-muted">
+                  {rule.platform ? (
+                    <>
+                      <PlatformIcon
+                        platform={rule.platform as "meta" | "tiktok" | "snapchat"}
+                        className={`h-3 w-3 ${PLATFORM_LABEL[rule.platform]?.color ?? ""}`}
+                      />
+                      {PLATFORM_LABEL[rule.platform]?.label ?? rule.platform}
+                    </>
+                  ) : (
+                    "All platforms"
+                  )}
                 </span>
               </div>
               <p className="mt-1 text-sm text-muted">{describe(rule)}</p>

@@ -52,13 +52,14 @@ export async function getKpis(workspaceId: string): Promise<Kpis> {
   };
 }
 
-export type TrendPoint = { date: string; spend: number; conversions: number };
+export type TrendPoint = { date: string; spend: number; conversions: number; revenue: number };
 
 export async function getTrend(workspaceId: string, days = 30): Promise<TrendPoint[]> {
   return q<TrendPoint>(
     `SELECT m.date AS date,
             (SUM(m.spend_cents)/100.0)::float8 AS spend,
-            SUM(m.conversions)::int AS conversions
+            SUM(m.conversions)::int AS conversions,
+            (SUM(m.revenue_cents)/100.0)::float8 AS revenue
        FROM metrics_daily m
        JOIN campaigns c ON c.id = m.campaign_id
       WHERE c.workspace_id = $1 AND m.date >= $2

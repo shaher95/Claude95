@@ -24,18 +24,19 @@ export default function Hero() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:animate-none" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
             </span>
-            Now automating $40M+ in monthly ad spend
+            Early access · One autopilot for all three ad platforms
           </p>
 
           <h1 className="animate-fade-in-up text-4xl font-bold tracking-tight text-balance sm:text-6xl sm:leading-[1.08]">
-            Your social ads, on autopilot across{" "}
-            <span className="text-gradient">Meta, TikTok & Snapchat</span>
+            Stop babysitting your ads.{" "}
+            <span className="text-gradient">Start outperforming them.</span>
           </h1>
 
           <p className="animate-fade-in-up mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted [animation-delay:100ms]">
-            AdOrbit launches your campaigns on all three platforms at once, then
-            rebalances budgets, rotates creatives, and kills underperformers
-            automatically — so your team scales results, not spreadsheets.
+            AdOrbit runs your Meta, TikTok & Snapchat campaigns 24/7 — shifting
+            budget to winners every hour, rotating creatives before they
+            fatigue, and pausing losers the moment they slip past target. You
+            set the goal. It does the grind.
           </p>
 
           <div className="animate-fade-in-up mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row [animation-delay:200ms]">
@@ -43,7 +44,7 @@ export default function Hero() {
               href="/signup"
               className="group w-full rounded-xl bg-gradient-to-r from-primary to-primary-dark px-8 py-3.5 text-base font-semibold text-white shadow-lg shadow-primary/30 transition-all hover:shadow-xl hover:shadow-primary/40 hover:brightness-110 sm:w-auto"
             >
-              Start 14-day free trial
+              Start free — no card needed
               <span className="ml-2 inline-block transition-transform group-hover:translate-x-0.5" aria-hidden="true">
                 →
               </span>
@@ -57,8 +58,28 @@ export default function Hero() {
           </div>
 
           <p className="animate-fade-in-up mt-4 text-xs text-muted [animation-delay:300ms]">
-            No credit card required · Connect your ad accounts in 2 minutes
+            14-day full-feature trial · Set up in 2 minutes · Cancel anytime
           </p>
+
+          <div
+            className="animate-fade-in-up mt-8 flex flex-wrap items-center justify-center gap-2.5 [animation-delay:350ms]"
+            aria-label="Example automation rules"
+          >
+            {[
+              { cond: "if CPA > target", then: "pause ad set" },
+              { cond: "if ROAS > 3.5×", then: "scale budget +20%" },
+              { cond: "if frequency > 4", then: "rotate creative" },
+            ].map((rule) => (
+              <span
+                key={rule.cond}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface/70 px-3 py-1.5 font-mono text-[11px] text-muted backdrop-blur transition-colors hover:border-primary/40 hover:text-foreground"
+              >
+                <span className="text-primary-light">{rule.cond}</span>
+                <span aria-hidden="true">→</span>
+                <span className="text-accent">{rule.then}</span>
+              </span>
+            ))}
+          </div>
         </div>
 
         <DashboardPreview />

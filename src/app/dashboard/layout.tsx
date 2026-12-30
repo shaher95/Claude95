@@ -26,7 +26,15 @@ export default async function DashboardLayout({
             <Logo />
           </Link>
           <span className="hidden text-border sm:inline" aria-hidden="true">/</span>
-          <span className="hidden truncate text-sm font-medium sm:inline">{user.workspaceName}</span>
+          <span className="hidden items-center gap-2 sm:flex">
+            <span
+              className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-accent text-[11px] font-bold text-white"
+              aria-hidden="true"
+            >
+              {user.workspaceName.charAt(0).toUpperCase()}
+            </span>
+            <span className="truncate text-sm font-medium">{user.workspaceName}</span>
+          </span>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-star/40 bg-star/10 px-2.5 py-0.5 text-[11px] font-semibold text-star">
             Demo data
           </span>
@@ -47,9 +55,13 @@ export default async function DashboardLayout({
 
       <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 py-6 sm:px-6 md:flex-row md:gap-8 md:py-8">
         <aside className="md:w-56 md:shrink-0">
+          <p className="mb-2 hidden px-3.5 text-[11px] font-semibold tracking-widest text-muted/70 uppercase md:block">
+            Workspace
+          </p>
           <SidebarNav />
-          <div className="mt-6 hidden rounded-xl border border-border bg-surface p-4 md:block">
-            <p className="text-xs leading-relaxed text-muted">
+          <div className="gradient-border mt-6 hidden rounded-xl bg-surface p-4 md:block">
+            <p className="text-xs font-semibold">Demo workspace</p>
+            <p className="mt-1.5 text-xs leading-relaxed text-muted">
               You&apos;re viewing simulated data. Connect your ad accounts to
               see live campaigns.
             </p>
@@ -60,6 +72,13 @@ export default async function DashboardLayout({
               Go to connections →
             </Link>
           </div>
+          <p className="mt-4 hidden items-center gap-2 px-3.5 text-[11px] text-muted md:flex">
+            <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:animate-none" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
+            </span>
+            All systems operational
+          </p>
         </aside>
         <main className="min-w-0 flex-1">{children}</main>
       </div>
