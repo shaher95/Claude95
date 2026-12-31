@@ -72,29 +72,31 @@ function FeatureIcon({ icon }: { icon: Feature["icon"] }) {
 
 export default function Features() {
   return (
-    <section id="features" className="scroll-mt-16 bg-surface py-20 sm:py-28">
+    <section id="features" className="scroll-mt-16 bg-surface py-16 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl">
             Automation that actually moves your numbers
           </h2>
-          <p className="mt-4 text-lg text-muted">
+          <p className="mt-4 text-base text-muted sm:text-lg">
             Everything a performance team needs to run paid social at scale —
             without the 2am budget checks.
           </p>
         </Reveal>
 
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-3 sm:mt-14 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {features.map((feature, i) => (
             <Reveal key={feature.title} delay={(i % 3) * 80}>
-              <article className="group h-full rounded-2xl border border-border bg-background p-7 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/5">
-                <div className="inline-flex rounded-xl bg-gradient-to-br from-primary/25 to-accent/10 p-3 text-primary-light ring-1 ring-primary/25 transition-transform duration-300 group-hover:scale-110">
+              <article className="group flex h-full gap-4 rounded-2xl border border-border bg-background p-5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/5 sm:block sm:p-7">
+                <div className="inline-flex shrink-0 self-start rounded-xl bg-gradient-to-br from-primary/25 to-accent/10 p-2.5 text-primary-light ring-1 ring-primary/25 transition-transform duration-300 group-hover:scale-110 sm:p-3">
                   <FeatureIcon icon={feature.icon} />
                 </div>
-                <h3 className="mt-5 text-lg font-semibold">{feature.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
-                  {feature.description}
-                </p>
+                <div className="min-w-0">
+                  <h3 className="text-base font-semibold sm:mt-5 sm:text-lg">{feature.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted sm:mt-2">
+                    {feature.description}
+                  </p>
+                </div>
               </article>
             </Reveal>
           ))}

@@ -26,9 +26,9 @@ const columns = [
 export default function Footer() {
   return (
     <footer className="border-t border-border bg-surface">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-6">
-          <div className="lg:col-span-2">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-6">
+          <div className="col-span-2">
             <Logo />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
               The B2B platform for automating paid social across Meta, TikTok,
@@ -53,7 +53,7 @@ export default function Footer() {
                   <a
                     href="#"
                     aria-label={social.label}
-                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted transition-colors hover:border-primary/50 hover:bg-surface-raised hover:text-foreground"
+                    className="flex h-11 w-11 items-center justify-center rounded-lg border border-border text-muted transition-colors hover:border-primary/50 hover:bg-surface-raised hover:text-foreground sm:h-9 sm:w-9"
                   >
                     <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
                       <path d={social.path} />
@@ -67,12 +67,12 @@ export default function Footer() {
           {columns.map((column) => (
             <nav key={column.heading} aria-label={column.heading}>
               <h3 className="text-sm font-semibold">{column.heading}</h3>
-              <ul className="mt-4 flex flex-col gap-2.5">
+              <ul className="mt-1.5 flex flex-col sm:mt-4 sm:gap-1">
                 {column.links.map((link, i) => (
                   <li key={link}>
                     <a
                       href={column.hrefs[i]}
-                      className="text-sm text-muted transition-colors hover:text-foreground"
+                      className="block py-2.5 text-sm text-muted transition-colors hover:text-foreground sm:inline-block sm:py-1"
                     >
                       {link}
                     </a>
@@ -83,11 +83,11 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 sm:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-border pt-8 text-center sm:mt-12 sm:flex-row sm:gap-4 sm:text-left">
           <p className="text-xs text-muted">
             © {new Date().getFullYear()} AdOrbit, Inc. All rights reserved.
           </p>
-          <p className="text-xs text-muted">
+          <p className="text-xs text-balance text-muted">
             Meta, TikTok, and Snapchat are trademarks of their respective owners.
           </p>
         </div>

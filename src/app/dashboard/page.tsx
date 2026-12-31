@@ -10,7 +10,7 @@ function Delta({ pct, invert = false }: { pct: number | null; invert?: boolean }
   if (!delta) return null;
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums ${
+      className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold whitespace-nowrap tabular-nums ${
         delta.good ? "bg-accent/10 text-accent" : "bg-danger/10 text-danger"
       }`}
     >
@@ -73,6 +73,7 @@ export default async function OverviewPage() {
     {
       key: "spend",
       label: "Spend (7d)",
+      short: "Spend · 7d",
       value: fmtMoney(kpis.spend),
       delta: <Delta pct={kpis.spendDelta} />,
       stroke: "var(--primary-light)",
@@ -81,6 +82,7 @@ export default async function OverviewPage() {
     {
       key: "conversions",
       label: "Conversions (7d)",
+      short: "Conv. · 7d",
       value: fmtInt(kpis.conversions),
       delta: <Delta pct={kpis.conversionsDelta} />,
       stroke: "var(--accent)",
@@ -89,6 +91,7 @@ export default async function OverviewPage() {
     {
       key: "cpa",
       label: "Blended CPA (7d)",
+      short: "CPA · 7d",
       value: kpis.cpa !== null ? fmtMoney(kpis.cpa, 2) : "—",
       delta: <Delta pct={kpis.cpaDelta} invert />,
       stroke: "var(--meta-light)",
@@ -97,6 +100,7 @@ export default async function OverviewPage() {
     {
       key: "roas",
       label: "Blended ROAS (7d)",
+      short: "ROAS · 7d",
       value: kpis.roas !== null ? `${kpis.roas.toFixed(2)}×` : "—",
       delta: <Delta pct={kpis.roasDelta} />,
       stroke: "var(--accent)",
@@ -110,10 +114,10 @@ export default async function OverviewPage() {
     .slice(0, 4);
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-5 sm:gap-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">
+        <div className="min-w-0">
+          <h1 className="text-2xl font-bold tracking-tight break-words">
             Welcome back, {user.name.split(" ")[0]}
           </h1>
           <p className="mt-1 text-sm text-muted">
@@ -129,40 +133,45 @@ export default async function OverviewPage() {
         </span>
       </div>
 
-      <section aria-label="Key metrics" className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+      <section aria-label="Key metrics" className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         {cards.map((card) => (
           <div
             key={card.key}
-            className="group rounded-2xl border border-border bg-surface p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5"
+            className="group @container min-w-0 rounded-2xl border border-border bg-surface p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5 sm:p-5"
           >
-            <div className="flex items-center justify-between gap-2">
-              <span className="flex items-center gap-2">
-                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-primary/20 to-accent/10 text-primary-light ring-1 ring-primary/20">
-                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" aria-hidden="true">
-                    <path d={KPI_ICONS[card.key]} stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </span>
-                <p className="text-xs font-medium tracking-wide text-muted uppercase">{card.label}</p>
+            {/*
+              The card is narrow on phones AND in the 4-up desktop grid, so its layout keys off its own width:
+              narrow → icon and trend badge on the top row with the label below; wide (≥16rem) → icon · label · badge inline.
+            */}
+            <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2.5">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-primary/20 to-accent/10 text-primary-light ring-1 ring-primary/20">
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" aria-hidden="true">
+                  <path d={KPI_ICONS[card.key]} stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
               </span>
+              <p className="order-last w-full truncate text-[11px] font-medium tracking-wide text-muted uppercase @min-[10rem]:text-xs @min-[16rem]:order-none @min-[16rem]:w-auto @min-[16rem]:min-w-0 @min-[16rem]:flex-1">
+                <span className="@min-[10rem]:hidden">{card.short}</span>
+                <span className="hidden @min-[10rem]:inline">{card.label}</span>
+              </p>
               {card.delta}
             </div>
-            <p className="mt-3 text-2xl font-bold tabular-nums sm:text-3xl">{card.value}</p>
-            <div className="mt-3 opacity-80 transition-opacity group-hover:opacity-100">
+            <p className="mt-1.5 text-xl font-bold tabular-nums @min-[7.5rem]:text-2xl @min-[11rem]:mt-2 @min-[11rem]:text-3xl @min-[16rem]:mt-3">{card.value}</p>
+            <div className="mt-2.5 opacity-80 transition-opacity group-hover:opacity-100 @min-[11rem]:mt-3">
               <Sparkline values={card.spark} stroke={card.stroke} id={card.key} />
             </div>
           </div>
         ))}
       </section>
 
-      <div className="grid gap-6 xl:grid-cols-5">
-        <section className="rounded-2xl border border-border bg-surface p-6 xl:col-span-3">
+      <div className="grid grid-cols-1 gap-4 sm:gap-6 xl:grid-cols-5">
+        <section className="min-w-0 rounded-2xl border border-border bg-surface p-4 sm:p-6 xl:col-span-3">
           <h2 className="text-sm font-semibold">Spend & conversions · last 30 days</h2>
           <div className="mt-4">
             <TrendChart points={trend} />
           </div>
         </section>
 
-        <section className="rounded-2xl border border-border bg-surface p-6 xl:col-span-2">
+        <section className="min-w-0 rounded-2xl border border-border bg-surface p-4 sm:p-6 xl:col-span-2">
           <h2 className="text-sm font-semibold">Budget split by platform</h2>
           <div className="mt-5">
             <PlatformSplitBars split={split} />
@@ -174,36 +183,43 @@ export default async function OverviewPage() {
         </section>
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-5">
-        <section className="rounded-2xl border border-border bg-surface p-6 xl:col-span-3">
-          <div className="flex items-center justify-between">
+      <div className="grid grid-cols-1 gap-4 sm:gap-6 xl:grid-cols-5">
+        <section className="min-w-0 rounded-2xl border border-border bg-surface p-4 sm:p-6 xl:col-span-3">
+          <div className="flex items-center justify-between gap-3">
             <h2 className="text-sm font-semibold">Automation log</h2>
-            <span className="text-xs text-muted">{log.length} most recent actions</span>
+            <span className="text-xs text-muted">
+              {log.length} <span className="hidden min-[400px]:inline">most </span>recent actions
+            </span>
           </div>
           <ul className="mt-3 divide-y divide-border/60">
             {log.map((entry) => {
               const kind = KIND_META[entry.kind] ?? { label: entry.kind, chip: "bg-surface-raised text-muted", dot: "bg-muted" };
               return (
-                <li key={entry.id} className="flex items-center gap-3 py-3">
-                  <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${kind.dot}`} aria-hidden="true" />
+                // Phones: the message wraps in full under a kind · time line. sm+: single truncated row.
+                <li key={entry.id} className="flex items-start gap-3 py-3 sm:items-center">
+                  <span className={`mt-[11px] h-1.5 w-1.5 shrink-0 rounded-full sm:mt-0 ${kind.dot}`} aria-hidden="true" />
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-border bg-background">
                     <PlatformIcon platform={entry.platform} className={`h-4 w-4 ${PLATFORM_COLOR[entry.platform]}`} />
                   </span>
-                  <span className={`hidden shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold sm:inline ${kind.chip}`}>
-                    {kind.label}
+                  <span className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
+                    <span className="flex items-center justify-between gap-2 sm:contents">
+                      <span className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ${kind.chip}`}>
+                        {kind.label}
+                      </span>
+                      <span className="shrink-0 text-xs text-muted tabular-nums sm:order-last">{timeAgo(entry.createdAt)}</span>
+                    </span>
+                    <span className="min-w-0 text-sm leading-snug text-foreground/90 sm:flex-1 sm:truncate">{entry.message}</span>
                   </span>
-                  <span className="min-w-0 flex-1 truncate text-sm text-foreground/90">{entry.message}</span>
-                  <span className="shrink-0 text-xs text-muted tabular-nums">{timeAgo(entry.createdAt)}</span>
                 </li>
               );
             })}
           </ul>
         </section>
 
-        <section className="rounded-2xl border border-border bg-surface p-6 xl:col-span-2">
-          <div className="flex items-center justify-between">
+        <section className="min-w-0 rounded-2xl border border-border bg-surface p-4 sm:p-6 xl:col-span-2">
+          <div className="flex items-center justify-between gap-3">
             <h2 className="text-sm font-semibold">Top campaigns by ROAS</h2>
-            <Link href="/dashboard/campaigns" className="text-xs font-semibold text-primary-light hover:underline">
+            <Link href="/dashboard/campaigns" className="-my-3 py-3 text-xs font-semibold text-primary-light hover:underline">
               View all →
             </Link>
           </div>
@@ -215,8 +231,8 @@ export default async function OverviewPage() {
                   <PlatformIcon platform={campaign.platform} className={`h-4 w-4 ${PLATFORM_COLOR[campaign.platform]}`} />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-medium">{campaign.name}</span>
-                  <span className="block text-xs text-muted tabular-nums">{fmtMoney(campaign.spend)} spend · 30d</span>
+                  <span className="block text-sm leading-snug font-medium sm:truncate">{campaign.name}</span>
+                  <span className="mt-0.5 block text-xs text-muted tabular-nums">{fmtMoney(campaign.spend)} spend · 30d</span>
                 </span>
                 <span
                   className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-bold tabular-nums ${

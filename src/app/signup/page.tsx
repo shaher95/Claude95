@@ -13,7 +13,11 @@ export default async function SignupPage() {
 
   return (
     <AuthShell
-      title="Start your 14-day free trial"
+      title={
+        <>
+          Start your <span className="whitespace-nowrap">14-day</span> free trial
+        </>
+      }
       subtitle="No credit card required. Your workspace comes preloaded with demo data until you connect ad accounts."
       footer={
         <>

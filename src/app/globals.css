@@ -44,12 +44,38 @@
 
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
+  -webkit-tap-highlight-color: rgb(139 125 255 / 0.18);
+  /* clip, not hidden: hidden would turn body into a scroll container and break the sticky headers */
+  overflow-x: clip;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), Arial, sans-serif;
+  overflow-x: clip;
+  /* viewport-fit=cover lets the page run under the notch in landscape */
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+a,
+button,
+summary,
+select,
+label {
+  touch-action: manipulation;
+}
+
+/* Identical dropdown arrow on iOS and Android instead of each platform's native control chrome */
+.select-chevron {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='m6 8 4 4 4-4' stroke='%23a3a3bd' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1.125rem;
+  padding-right: 2.5rem;
 }
 
 ::selection {

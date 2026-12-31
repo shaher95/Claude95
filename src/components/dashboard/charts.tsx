@@ -40,17 +40,51 @@ export function Sparkline({
   );
 }
 
-/** Server-rendered SVG area chart of daily spend with a conversions line. */
-export function TrendChart({ points }: { points: TrendPoint[] }) {
-  if (points.length < 2) {
-    return <p className="py-10 text-center text-sm text-muted">Not enough data yet.</p>;
-  }
+/**
+ * Three drawings of the same chart. SVG text scales with the viewBox, so one
+ * layout can't serve every width: the wide one squeezed into a phone renders
+ * its labels at ~4px, and the phone one stretched across a tablet renders them
+ * at ~22px. Each drawing is sized for a band of chart widths and the figure's
+ * container query shows exactly one. From xl up the page gives the chart a
+ * fixed ~520px column where the wide drawing is the designed look, so it is
+ * pinned there regardless of container width.
+ */
+const TREND_VARIANTS = {
+  compact: {
+    W: 320,
+    H: 208,
+    PAD: { top: 16, right: 44, bottom: 28, left: 42 },
+    text: "text-[12px]",
+    labelGap: 6,
+    axisGap: 7,
+    svgClass: "w-full @min-[25rem]:hidden",
+  },
+  medium: {
+    W: 480,
+    H: 226,
+    PAD: { top: 16, right: 48, bottom: 28, left: 44 },
+    text: "text-[12px]",
+    labelGap: 7,
+    axisGap: 8,
+    svgClass: "hidden w-full @min-[25rem]:block @min-[37.5rem]:hidden xl:hidden!",
+  },
+  wide: {
+    W: 720,
+    H: 230,
+    PAD: { top: 18, right: 56, bottom: 24, left: 46 },
+    text: "text-[11px]",
+    labelGap: 7,
+    axisGap: 8,
+    svgClass: "hidden w-full @min-[37.5rem]:block xl:block!",
+  },
+} as const;
 
-  const W = 720;
-  const H = 230;
-  const PAD = { top: 18, right: 56, bottom: 24, left: 46 };
+function TrendSvg({ points, variant }: { points: TrendPoint[]; variant: keyof typeof TREND_VARIANTS }) {
+  const { W, H, PAD, text, labelGap, axisGap, svgClass } = TREND_VARIANTS[variant];
   const iw = W - PAD.left - PAD.right;
   const ih = H - PAD.top - PAD.bottom;
+  // Each drawing needs its own gradient id: a shared id resolves to the first one in the DOM, and a hidden drawing's gradient paints nothing.
+  const fillId = `spendFill-${variant}`;
 
   const peakSpend = Math.max(...points.map((p) => p.spend));
   const maxSpend = peakSpend * 1.08;
@@ -68,6 +102,17 @@ export function TrendChart({ points }: { points: TrendPoint[] }) {
   const lastX = x(points.length - 1);
   const mid = Math.floor(points.length / 2);
 
+  // Keep the two end-point value labels from printing on top of each other when the lines finish close together.
+  const minLabelGap = 14;
+  let spendLabelY = ySpend(last.spend) + 4;
+  let convLabelY = yConv(last.conversions) + 4;
+  if (Math.abs(spendLabelY - convLabelY) < minLabelGap) {
+    const midY = (spendLabelY + convLabelY) / 2;
+    const spendOnTop = spendLabelY <= convLabelY;
+    spendLabelY = midY + (spendOnTop ? -minLabelGap / 2 : minLabelGap / 2);
+    convLabelY = midY + (spendOnTop ? minLabelGap / 2 : -minLabelGap / 2);
+  }
+
   const gridLines = [0.25, 0.5, 0.75, 1].map((f) => PAD.top + ih - f * ih);
   const fmtDay = (iso: string) => {
     const d = new Date(`${iso}T00:00:00`);
@@ -75,47 +120,60 @@ export function TrendChart({ points }: { points: TrendPoint[] }) {
   };
 
   return (
-    <figure>
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Daily spend and conversions, last 30 days">
-        <defs>
-          <linearGradient id="spendFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="var(--primary)" stopOpacity="0.38" />
-            <stop offset="55%" stopColor="var(--primary)" stopOpacity="0.12" />
-            <stop offset="100%" stopColor="var(--primary)" stopOpacity="0.02" />
-          </linearGradient>
-        </defs>
-        {gridLines.map((gy) => (
-          <line key={gy} x1={PAD.left} x2={W - PAD.right} y1={gy} y2={gy} stroke="var(--border)" strokeWidth="1" strokeDasharray="2 4" />
-        ))}
-        <path d={areaPath} fill="url(#spendFill)" />
-        <path d={spendPath} fill="none" stroke="var(--primary-light)" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" />
-        <path d={convPath} fill="none" stroke="var(--accent)" strokeWidth="1.8" strokeDasharray="5 4" strokeLinejoin="round" strokeLinecap="round" />
+    <svg viewBox={`0 0 ${W} ${H}`} className={svgClass} role="img" aria-label="Daily spend and conversions, last 30 days">
+      <defs>
+        <linearGradient id={fillId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="var(--primary)" stopOpacity="0.38" />
+          <stop offset="55%" stopColor="var(--primary)" stopOpacity="0.12" />
+          <stop offset="100%" stopColor="var(--primary)" stopOpacity="0.02" />
+        </linearGradient>
+      </defs>
+      {gridLines.map((gy) => (
+        <line key={gy} x1={PAD.left} x2={W - PAD.right} y1={gy} y2={gy} stroke="var(--border)" strokeWidth="1" strokeDasharray="2 4" />
+      ))}
+      <path d={areaPath} fill={`url(#${fillId})`} />
+      <path d={spendPath} fill="none" stroke="var(--primary-light)" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" />
+      <path d={convPath} fill="none" stroke="var(--accent)" strokeWidth="1.8" strokeDasharray="5 4" strokeLinejoin="round" strokeLinecap="round" />
 
-        {/* Live end-point markers with current values */}
-        <circle cx={lastX} cy={ySpend(last.spend)} r="4.5" fill="var(--primary-light)" opacity="0.25" />
-        <circle cx={lastX} cy={ySpend(last.spend)} r="2.6" fill="var(--primary-light)" />
-        <text x={lastX + 7} y={ySpend(last.spend) + 4} className="fill-[var(--primary-light)] text-[11px] font-semibold tabular-nums">
-          {fmtMoney(last.spend / 1000, 1)}k
-        </text>
-        <circle cx={lastX} cy={yConv(last.conversions)} r="2.6" fill="var(--accent)" />
-        <text x={lastX + 7} y={yConv(last.conversions) + 4} className="fill-[var(--accent)] text-[11px] font-semibold tabular-nums">
-          {last.conversions}
-        </text>
+      {/* Live end-point markers with current values */}
+      <circle cx={lastX} cy={ySpend(last.spend)} r="4.5" fill="var(--primary-light)" opacity="0.25" />
+      <circle cx={lastX} cy={ySpend(last.spend)} r="2.6" fill="var(--primary-light)" />
+      <text x={lastX + labelGap} y={spendLabelY} className={`fill-[var(--primary-light)] ${text} font-semibold tabular-nums`}>
+        {fmtMoney(last.spend / 1000, 1)}k
+      </text>
+      <circle cx={lastX} cy={yConv(last.conversions)} r="2.6" fill="var(--accent)" />
+      <text x={lastX + labelGap} y={convLabelY} className={`fill-[var(--accent)] ${text} font-semibold tabular-nums`}>
+        {last.conversions}
+      </text>
 
-        {/* Axes */}
-        <text x={PAD.left - 8} y={ySpend(peakSpend) + 4} textAnchor="end" className="fill-[var(--muted)] text-[11px] tabular-nums">
-          {fmtMoney(peakSpend / 1000, 1)}k
-        </text>
-        <text x={PAD.left - 8} y={ySpend(peakSpend / 2) + 4} textAnchor="end" className="fill-[var(--muted)] text-[11px] tabular-nums">
-          {fmtMoney(peakSpend / 2000, 1)}k
-        </text>
-        <text x={PAD.left - 8} y={PAD.top + ih + 4} textAnchor="end" className="fill-[var(--muted)] text-[11px]">0</text>
-        <text x={PAD.left} y={H - 6} className="fill-[var(--muted)] text-[11px]">{fmtDay(points[0].date)}</text>
-        <text x={x(mid)} y={H - 6} textAnchor="middle" className="fill-[var(--muted)] text-[11px]">{fmtDay(points[mid].date)}</text>
-        <text x={W - PAD.right} y={H - 6} textAnchor="end" className="fill-[var(--muted)] text-[11px]">
-          {fmtDay(last.date)}
-        </text>
-      </svg>
+      {/* Axes */}
+      <text x={PAD.left - axisGap} y={ySpend(peakSpend) + 4} textAnchor="end" className={`fill-[var(--muted)] ${text} tabular-nums`}>
+        {fmtMoney(peakSpend / 1000, 1)}k
+      </text>
+      <text x={PAD.left - axisGap} y={ySpend(peakSpend / 2) + 4} textAnchor="end" className={`fill-[var(--muted)] ${text} tabular-nums`}>
+        {fmtMoney(peakSpend / 2000, 1)}k
+      </text>
+      <text x={PAD.left - axisGap} y={PAD.top + ih + 4} textAnchor="end" className={`fill-[var(--muted)] ${text}`}>0</text>
+      <text x={PAD.left} y={H - 6} className={`fill-[var(--muted)] ${text}`}>{fmtDay(points[0].date)}</text>
+      <text x={x(mid)} y={H - 6} textAnchor="middle" className={`fill-[var(--muted)] ${text}`}>{fmtDay(points[mid].date)}</text>
+      <text x={W - PAD.right} y={H - 6} textAnchor="end" className={`fill-[var(--muted)] ${text}`}>
+        {fmtDay(last.date)}
+      </text>
+    </svg>
+  );
+}
+
+/** Server-rendered SVG area chart of daily spend with a conversions line. */
+export function TrendChart({ points }: { points: TrendPoint[] }) {
+  if (points.length < 2) {
+    return <p className="py-10 text-center text-sm text-muted">Not enough data yet.</p>;
+  }
+
+  return (
+    <figure className="@container">
+      <TrendSvg points={points} variant="compact" />
+      <TrendSvg points={points} variant="medium" />
+      <TrendSvg points={points} variant="wide" />
       <figcaption className="mt-3 flex items-center gap-5 text-xs text-muted">
         <span className="flex items-center gap-2">
           <span className="h-0.5 w-5 rounded bg-primary-light" aria-hidden="true" /> Spend

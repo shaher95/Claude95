@@ -37,7 +37,7 @@ export default function Navbar() {
         aria-hidden="true"
       />
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link href="/" aria-label="AdOrbit home" className="transition-opacity hover:opacity-80">
+        <Link href="/" aria-label="AdOrbit home" className="flex h-11 items-center transition-opacity hover:opacity-80">
           <Logo />
         </Link>
 
@@ -71,7 +71,7 @@ export default function Navbar() {
 
         <button
           type="button"
-          className="rounded-lg p-2 text-muted transition-colors hover:bg-surface-raised hover:text-foreground md:hidden"
+          className="-mr-2 rounded-lg p-2.5 text-muted transition-colors hover:bg-surface-raised hover:text-foreground md:hidden"
           aria-expanded={open}
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen(!open)}
@@ -87,13 +87,13 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <div className="border-t border-border bg-surface px-4 pb-4 md:hidden">
-          <ul className="flex flex-col gap-1 pt-3">
+        <div className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-surface px-4 pb-5 md:hidden">
+          <ul className="flex flex-col pt-2">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="block rounded-lg px-3 py-2.5 text-sm text-muted transition-colors hover:bg-surface-raised hover:text-foreground"
+                  className="block rounded-lg px-3 py-3 text-base font-medium text-foreground/90 transition-colors hover:bg-surface-raised hover:text-foreground"
                   onClick={() => setOpen(false)}
                 >
                   {link.label}
@@ -103,14 +103,14 @@ export default function Navbar() {
           </ul>
           <Link
             href="/signup"
-            className="mt-3 block rounded-lg bg-gradient-to-r from-primary to-primary-dark px-4 py-3 text-center text-sm font-semibold text-white hover:brightness-110"
+            className="mt-3 block rounded-xl bg-gradient-to-r from-primary to-primary-dark px-4 py-3.5 text-center text-base font-semibold text-white shadow-lg shadow-primary/25 hover:brightness-110"
             onClick={() => setOpen(false)}
           >
             Start free trial
           </Link>
           <Link
             href="/login"
-            className="mt-2 block rounded-lg border border-border px-4 py-2.5 text-center text-sm font-medium text-muted hover:text-foreground"
+            className="mt-2.5 block rounded-xl border border-border px-4 py-3 text-center text-base font-medium text-muted hover:text-foreground"
             onClick={() => setOpen(false)}
           >
             Log in

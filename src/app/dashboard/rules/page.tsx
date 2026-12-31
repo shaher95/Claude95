@@ -45,7 +45,7 @@ export default async function RulesPage() {
   const rules = await getRules(user.workspaceId);
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-5 sm:gap-6">
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Automation rules</h1>
         <p className="mt-1 text-sm text-muted">
@@ -58,7 +58,7 @@ export default async function RulesPage() {
         {rules.map((rule) => (
           <article
             key={rule.id}
-            className={`flex flex-col gap-3 rounded-2xl border bg-surface p-5 sm:flex-row sm:items-center ${
+            className={`flex flex-col gap-3 rounded-2xl border bg-surface p-4 sm:flex-row sm:items-center sm:p-5 ${
               rule.enabled ? "border-border" : "border-border/60 opacity-60"
             }`}
           >
@@ -78,7 +78,7 @@ export default async function RulesPage() {
             </span>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="font-semibold">{rule.name}</h2>
+                <h2 className="leading-snug font-semibold">{rule.name}</h2>
                 <span
                   className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
                     rule.mode === "auto"
@@ -102,19 +102,19 @@ export default async function RulesPage() {
                   )}
                 </span>
               </div>
-              <p className="mt-1 text-sm text-muted">{describe(rule)}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted sm:mt-1 sm:leading-normal">{describe(rule)}</p>
               {rule.lastTriggeredAt && (
                 <p className="mt-1 text-xs text-muted/80">
                   Last triggered {timeAgo(rule.lastTriggeredAt)}
                 </p>
               )}
             </div>
-            <div className="flex shrink-0 items-center gap-2">
-              <form action={toggleRule}>
+            <div className="flex shrink-0 items-center gap-2 border-t border-border/60 pt-3 sm:border-0 sm:pt-0">
+              <form action={toggleRule} className="flex-1 sm:flex-none">
                 <input type="hidden" name="id" value={rule.id} />
                 <button
                   type="submit"
-                  className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`h-11 w-full rounded-lg px-3.5 text-sm font-semibold transition-colors sm:h-auto sm:w-auto sm:py-1.5 sm:text-xs ${
                     rule.enabled
                       ? "bg-accent/10 text-accent hover:bg-accent/20"
                       : "border border-border text-muted hover:text-foreground"
@@ -128,7 +128,7 @@ export default async function RulesPage() {
                 <button
                   type="submit"
                   aria-label={`Delete rule: ${rule.name}`}
-                  className="rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:border-danger/50 hover:text-danger"
+                  className="h-11 rounded-lg border border-border px-5 text-sm font-medium text-muted transition-colors hover:border-danger/50 hover:text-danger sm:h-auto sm:px-3 sm:py-1.5 sm:text-xs"
                 >
                   Delete
                 </button>
@@ -143,7 +143,7 @@ export default async function RulesPage() {
         )}
       </section>
 
-      <section className="rounded-2xl border border-border bg-surface p-6">
+      <section className="rounded-2xl border border-border bg-surface p-4 sm:p-6">
         <h2 className="text-sm font-semibold">New rule</h2>
         <p className="mt-1 mb-5 text-xs text-muted">
           Plain-language conditions, no scripts.

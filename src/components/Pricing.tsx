@@ -26,14 +26,15 @@ export default function Pricing() {
   const [annual, setAnnual] = useState(false);
 
   return (
-    <section id="pricing" className="scroll-mt-16 py-20 sm:py-28">
+    <section id="pricing" className="scroll-mt-16 py-16 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl">
             Pricing that scales with your spend
           </h2>
-          <p className="mt-4 text-lg text-muted">
-            Every plan includes all three platforms and a 14-day free trial.
+          <p className="mt-4 text-base text-muted sm:text-lg">
+            Every plan includes all three platforms and a{" "}
+            <span className="whitespace-nowrap">14-day</span> free trial.
           </p>
 
           <div
@@ -45,7 +46,7 @@ export default function Pricing() {
               type="button"
               onClick={() => setAnnual(false)}
               aria-pressed={!annual}
-              className={`rounded-full px-5 py-2 text-sm font-medium transition-colors ${
+              className={`rounded-full px-5 py-2.5 text-sm font-medium transition-colors ${
                 !annual ? "bg-primary text-white" : "text-muted hover:text-foreground"
               }`}
             >
@@ -55,7 +56,7 @@ export default function Pricing() {
               type="button"
               onClick={() => setAnnual(true)}
               aria-pressed={annual}
-              className={`flex items-center gap-2 rounded-full px-5 py-2 text-sm font-medium transition-colors ${
+              className={`flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors ${
                 annual ? "bg-primary text-white" : "text-muted hover:text-foreground"
               }`}
             >
@@ -71,14 +72,14 @@ export default function Pricing() {
           </div>
         </div>
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-3">
+        <div className="mt-12 grid gap-6 sm:mt-14 lg:grid-cols-3">
           {plans.map((plan) => {
             const price = annual ? plan.annualPrice : plan.price;
             const isCustom = plan.price === "Custom";
             return (
               <article
                 key={plan.name}
-                className={`relative flex flex-col rounded-2xl p-8 transition-transform duration-300 hover:-translate-y-1 ${
+                className={`relative flex flex-col rounded-2xl p-6 transition-transform duration-300 hover:-translate-y-1 sm:p-8 ${
                   plan.highlighted
                     ? "gradient-border bg-surface shadow-2xl shadow-primary/15"
                     : "border border-border bg-surface hover:border-muted/40"
@@ -91,7 +92,7 @@ export default function Pricing() {
                 )}
                 <h3 className="text-lg font-semibold">{plan.name}</h3>
                 <p className="mt-1 text-sm text-muted">{plan.description}</p>
-                <p className="mt-6 flex items-baseline gap-1">
+                <p className="mt-6 flex flex-wrap items-baseline gap-x-1">
                   <span className="text-4xl font-bold tabular-nums">{price}</span>
                   {!isCustom && (
                     <span className="text-sm text-muted">
@@ -114,7 +115,7 @@ export default function Pricing() {
                 </ul>
                 <a
                   href={plan.cta.toLowerCase().includes("trial") ? "/signup" : "#demo"}
-                  className={`mt-8 rounded-xl px-5 py-3 text-center text-sm font-semibold transition-all ${
+                  className={`mt-8 rounded-xl px-5 py-3.5 text-center text-sm font-semibold transition-all sm:py-3 ${
                     plan.highlighted
                       ? "bg-gradient-to-r from-primary to-primary-dark text-white shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/35 hover:brightness-110"
                       : "border border-border hover:border-primary/50 hover:bg-surface-raised"

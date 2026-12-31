@@ -17,9 +17,9 @@ function Sparkline({ points, className }: { points: string; className: string })
 }
 
 const statCards = [
-  { label: "Spend today", value: "$12,480", delta: "+8.2%", up: true, points: "0,20 12,18 24,21 36,14 48,16 60,10 72,12 82,6", color: "text-primary-light" },
-  { label: "Blended ROAS", value: "3.4×", delta: "+0.3", up: true, points: "0,22 12,20 24,16 36,18 48,12 60,13 72,8 82,5", color: "text-accent" },
-  { label: "Blended CPA", value: "$11.20", delta: "−14%", up: true, points: "0,6 12,9 24,8 36,13 48,12 60,17 72,16 82,21", color: "text-meta-light" },
+  { label: "Spend today", short: "Spend", value: "$12,480", delta: "+8.2%", up: true, points: "0,20 12,18 24,21 36,14 48,16 60,10 72,12 82,6", color: "text-primary-light" },
+  { label: "Blended ROAS", short: "ROAS", value: "3.4×", delta: "+0.3", up: true, points: "0,22 12,20 24,16 36,18 48,12 60,13 72,8 82,5", color: "text-accent" },
+  { label: "Blended CPA", short: "CPA", value: "$11.20", delta: "−14%", up: true, points: "0,6 12,9 24,8 36,13 48,12 60,17 72,16 82,21", color: "text-meta-light" },
 ];
 
 const budgets = [
@@ -58,14 +58,15 @@ const logRows = [
  */
 export default function DashboardPreview() {
   return (
-    <div aria-hidden="true" className="relative mx-auto mt-16 max-w-5xl sm:mt-20">
+    <div aria-hidden="true" className="relative mx-auto mt-12 max-w-5xl sm:mt-20">
       {/* Glow behind the frame */}
-      <div className="absolute -inset-6 rounded-[2rem] bg-gradient-to-r from-primary/25 via-accent/10 to-primary/25 blur-2xl" />
+      <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-r from-primary/25 via-accent/10 to-primary/25 blur-2xl sm:-inset-6" />
 
       <div className="relative [perspective:1600px]">
-        <div className="gradient-border rounded-2xl bg-surface shadow-2xl shadow-black/50 transition-transform duration-500 [transform:rotateX(6deg)] hover:[transform:rotateX(2deg)] motion-reduce:transform-none">
+        {/* Flat on phones: tilting a frame this tall on a narrow screen skews it visibly */}
+        <div className="gradient-border rounded-2xl bg-surface shadow-2xl shadow-black/50 transition-transform duration-500 motion-reduce:transform-none sm:[transform:rotateX(6deg)] sm:hover:[transform:rotateX(2deg)]">
           {/* Title bar */}
-          <div className="flex items-center gap-3 border-b border-border px-5 py-3">
+          <div className="flex items-center gap-3 border-b border-border px-4 py-3 sm:px-5">
             <span className="flex gap-1.5">
               <span className="h-2.5 w-2.5 rounded-full bg-danger/70" />
               <span className="h-2.5 w-2.5 rounded-full bg-star/70" />
@@ -86,19 +87,22 @@ export default function DashboardPreview() {
           </div>
 
           {/* Body */}
-          <div className="grid gap-4 p-4 sm:gap-5 sm:p-6 lg:grid-cols-5">
+          <div className="grid grid-cols-1 gap-3 p-3 sm:gap-5 sm:p-6 lg:grid-cols-5">
             {/* Stat cards */}
-            <div className="grid gap-4 sm:grid-cols-3 lg:col-span-5">
+            <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:col-span-5">
               {statCards.map((stat) => (
-                <div key={stat.label} className="rounded-xl border border-border bg-background/60 p-4">
-                  <div className="flex items-baseline justify-between">
-                    <p className="text-[11px] font-medium tracking-wide text-muted uppercase">{stat.label}</p>
-                    <span className="rounded-full bg-accent/10 px-1.5 py-0.5 text-[11px] font-semibold text-accent tabular-nums">
+                <div key={stat.label} className="min-w-0 rounded-xl border border-border bg-background/60 p-2.5 sm:p-4">
+                  <div className="flex items-baseline justify-between gap-1">
+                    <p className="truncate text-[10px] font-medium tracking-wide text-muted uppercase sm:text-[11px]">
+                      <span className="sm:hidden">{stat.short}</span>
+                      <span className="hidden sm:inline">{stat.label}</span>
+                    </p>
+                    <span className="hidden shrink-0 text-[10px] font-semibold text-accent tabular-nums min-[360px]:inline sm:rounded-full sm:bg-accent/10 sm:px-1.5 sm:py-0.5 sm:text-[11px]">
                       {stat.delta}
                     </span>
                   </div>
-                  <p className="mt-1.5 text-2xl font-bold tabular-nums">{stat.value}</p>
-                  <div className="mt-2">
+                  <p className="mt-1 text-sm font-bold tabular-nums min-[360px]:text-base sm:mt-1.5 sm:text-2xl">{stat.value}</p>
+                  <div className="mt-1.5 sm:mt-2">
                     <Sparkline points={stat.points} className={stat.color} />
                   </div>
                 </div>
@@ -106,7 +110,7 @@ export default function DashboardPreview() {
             </div>
 
             {/* Budget allocation */}
-            <div className="rounded-xl border border-border bg-background/60 p-4 lg:col-span-2">
+            <div className="min-w-0 rounded-xl border border-border bg-background/60 p-3.5 sm:p-4 lg:col-span-2">
               <p className="text-[11px] font-medium tracking-wide text-muted uppercase">
                 Budget allocation · auto
               </p>
@@ -132,19 +136,19 @@ export default function DashboardPreview() {
             </div>
 
             {/* Automation log */}
-            <div className="rounded-xl border border-border bg-background/60 p-4 lg:col-span-3">
-              <div className="flex items-center justify-between">
+            <div className="min-w-0 rounded-xl border border-border bg-background/60 p-3.5 sm:p-4 lg:col-span-3">
+              <div className="flex items-center justify-between gap-3">
                 <p className="text-[11px] font-medium tracking-wide text-muted uppercase">Automation log</p>
                 <span className="text-[11px] text-muted">Today · 14 actions</span>
               </div>
-              <ul className="mt-3 flex flex-col divide-y divide-border/60">
+              <ul className="mt-2 flex flex-col divide-y divide-border/60 sm:mt-3">
                 {logRows.map((row) => (
-                  <li key={row.text} className="flex items-center gap-3 py-2.5">
+                  <li key={row.text} className="flex items-center gap-2.5 py-2.5 sm:gap-3">
                     <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${row.dot}`} />
                     <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-border bg-surface">
                       <PlatformIcon platform={row.id} className={`h-3.5 w-3.5 ${row.iconClass}`} />
                     </span>
-                    <span className="min-w-0 flex-1 truncate text-xs text-foreground/85">{row.text}</span>
+                    <span className="line-clamp-2 min-w-0 flex-1 text-left text-xs leading-snug text-foreground/85 sm:block sm:truncate">{row.text}</span>
                     <span className="shrink-0 text-[11px] text-muted tabular-nums">{row.time}</span>
                   </li>
                 ))}

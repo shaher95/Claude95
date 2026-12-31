@@ -8,38 +8,40 @@ export default function Hero() {
       {/* Atmosphere layers */}
       <div className="glow absolute inset-0" aria-hidden="true" />
       <div className="bg-grid absolute inset-0" aria-hidden="true" />
+      {/* Animated blur blobs are desktop-only: they cost phones scroll smoothness for a barely visible effect */}
       <div
-        className="animate-aurora absolute -top-40 left-1/4 h-96 w-96 rounded-full bg-primary/20 blur-3xl"
+        className="animate-aurora absolute -top-40 left-1/4 hidden h-96 w-96 rounded-full bg-primary/20 blur-3xl sm:block"
         aria-hidden="true"
       />
       <div
-        className="animate-aurora absolute -top-24 right-1/5 h-80 w-80 rounded-full bg-accent/10 blur-3xl [animation-delay:4s]"
+        className="animate-aurora absolute -top-24 right-1/5 hidden h-80 w-80 rounded-full bg-accent/10 blur-3xl [animation-delay:4s] sm:block"
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto max-w-7xl px-4 pt-20 pb-16 sm:px-6 sm:pt-28 lg:px-8">
+      <div className="relative mx-auto max-w-7xl px-4 pt-12 pb-14 sm:px-6 sm:pt-28 sm:pb-16 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="animate-fade-in-up mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-surface/80 px-4 py-1.5 text-xs font-medium text-muted backdrop-blur">
-            <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
+          <p className="animate-fade-in-up mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-surface/80 px-4 py-1.5 text-xs font-medium text-muted backdrop-blur sm:mb-6">
+            <span className="relative flex h-1.5 w-1.5 shrink-0" aria-hidden="true">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:animate-none" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
             </span>
-            Early access · One autopilot for all three ad platforms
+            <span className="sm:hidden">Early access · 3 platforms, 1 autopilot</span>
+            <span className="hidden sm:inline">Early access · One autopilot for all three ad platforms</span>
           </p>
 
-          <h1 className="animate-fade-in-up text-4xl font-bold tracking-tight text-balance sm:text-6xl sm:leading-[1.08]">
+          <h1 className="animate-fade-in-up text-4xl leading-[1.12] font-bold tracking-tight text-balance sm:text-6xl sm:leading-[1.08]">
             Every ad dollar goes{" "}
             <span className="text-gradient">where it converts.</span>
           </h1>
 
-          <p className="animate-fade-in-up mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted [animation-delay:100ms]">
+          <p className="animate-fade-in-up mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted [animation-delay:100ms] sm:mt-6 sm:text-lg">
             AdOrbit watches your Meta, TikTok & Snapchat campaigns nonstop and
             rebalances budget toward winning ads every hour — automatically,
             inside guardrails you set. No more spend burning on ads that
             stopped working.
           </p>
 
-          <div className="animate-fade-in-up mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row [animation-delay:200ms]">
+          <div className="animate-fade-in-up mt-8 flex flex-col items-center justify-center gap-3 sm:mt-10 sm:flex-row sm:gap-4 [animation-delay:200ms]">
             <Link
               href="/signup"
               className="group w-full rounded-xl bg-gradient-to-r from-primary to-primary-dark px-8 py-3.5 text-base font-semibold text-white shadow-lg shadow-primary/30 transition-all hover:shadow-xl hover:shadow-primary/40 hover:brightness-110 sm:w-auto"
@@ -57,12 +59,14 @@ export default function Hero() {
             </a>
           </div>
 
-          <p className="animate-fade-in-up mt-4 text-xs text-muted [animation-delay:300ms]">
-            14-day full-feature trial · Set up in 2 minutes · Cancel anytime
+          <p className="animate-fade-in-up mt-4 text-xs text-balance text-muted [animation-delay:300ms]">
+            <span className="whitespace-nowrap">14-day full-feature trial</span> ·{" "}
+            <span className="whitespace-nowrap">Set up in 2 minutes</span> ·{" "}
+            <span className="whitespace-nowrap">Cancel anytime</span>
           </p>
 
           <div
-            className="animate-fade-in-up mt-8 flex flex-wrap items-center justify-center gap-2.5 [animation-delay:350ms]"
+            className="animate-fade-in-up mt-7 flex flex-wrap items-center justify-center gap-2 [animation-delay:350ms] sm:mt-8 sm:gap-2.5"
             aria-label="Example automation rules"
           >
             {[
@@ -84,8 +88,8 @@ export default function Hero() {
 
         <DashboardPreview />
 
-        <div className="mt-20 overflow-hidden">
-          <p className="mb-6 text-center text-xs font-semibold tracking-widest text-muted uppercase">
+        <div className="mt-14 overflow-hidden sm:mt-20">
+          <p className="mb-5 text-center text-xs font-semibold tracking-widest text-balance text-muted uppercase sm:mb-6">
             Trusted by growth teams and agencies
           </p>
           <div className="relative [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">

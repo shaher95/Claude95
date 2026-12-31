@@ -30,15 +30,21 @@ export default function AuthForm({ action, fields, submitLabel, pendingLabel }: 
           <label htmlFor={field.id} className="text-sm font-medium">
             {field.label}
           </label>
+          {/* 16px on phones: iOS Safari zooms the whole page when a focused input is smaller */}
           <input
             id={field.id}
             name={field.id}
             type={field.type}
             placeholder={field.placeholder}
+            defaultValue={field.type === "password" ? undefined : state?.values?.[field.id]}
             autoComplete={field.autoComplete}
             required={field.required !== false}
             minLength={field.minLength}
-            className="rounded-xl border border-border bg-background px-4 py-3 text-sm transition-colors placeholder:text-muted/70 focus:border-primary-light"
+            {...(field.type === "email"
+              ? { inputMode: "email" as const, autoCapitalize: "none", autoCorrect: "off", spellCheck: false }
+              : {})}
+            {...(field.type === "password" ? { autoCapitalize: "none", autoCorrect: "off" } : {})}
+            className="min-w-0 rounded-xl border border-border bg-background px-4 py-3 text-base transition-colors placeholder:text-muted/70 focus:border-primary-light sm:text-sm"
           />
         </div>
       ))}
@@ -55,7 +61,7 @@ export default function AuthForm({ action, fields, submitLabel, pendingLabel }: 
       <button
         type="submit"
         disabled={pending}
-        className="mt-2 rounded-xl bg-gradient-to-r from-primary to-primary-dark px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-primary/25 transition-all hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+        className="mt-2 rounded-xl bg-gradient-to-r from-primary to-primary-dark px-5 py-3.5 text-base font-semibold text-white shadow-lg shadow-primary/25 transition-all hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60 sm:py-3 sm:text-sm"
       >
         {pending ? pendingLabel : submitLabel}
       </button>

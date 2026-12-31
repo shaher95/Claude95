@@ -21,7 +21,7 @@ const ROW_B: Ticker[] = [
 function TickerRow({ rules, reverse }: { rules: Ticker[]; reverse?: boolean }) {
   const doubled = [...rules, ...rules];
   return (
-    <div className="relative [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+    <div className="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
       <div className={`flex w-max gap-3 ${reverse ? "animate-marquee-reverse" : "animate-marquee"}`}>
         {doubled.map((rule, i) => (
           <span
@@ -40,19 +40,19 @@ function TickerRow({ rules, reverse }: { rules: Ticker[]; reverse?: boolean }) {
 
 export default function RuleTicker() {
   return (
-    <section aria-label="Example automation rules" className="border-y border-border/60 bg-surface/40 py-14 sm:py-16">
+    <section aria-label="Example automation rules" className="border-y border-border/60 bg-surface/40 py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal className="mx-auto max-w-2xl text-center">
           <h2 className="text-2xl font-bold tracking-tight text-balance sm:text-3xl">
             Automations you write in plain English
           </h2>
-          <p className="mt-3 text-muted">
+          <p className="mt-3 text-balance text-muted">
             If this, then that — for your ad spend. No scripts, no SQL, no 2am
             dashboard checks.
           </p>
         </Reveal>
       </div>
-      <div className="mt-10 flex flex-col gap-3">
+      <div className="mt-8 flex flex-col gap-3 sm:mt-10">
         <TickerRow rules={ROW_A} />
         <TickerRow rules={ROW_B} reverse />
       </div>

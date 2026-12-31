@@ -11,7 +11,12 @@ import {
 } from "@/lib/auth";
 import { buildSeedStatements } from "@/lib/seed";
 
-export type AuthState = { error: string } | null;
+/**
+ * `values` echoes back what was typed (never the password). React resets a form
+ * to its default values after an action runs, so without this a failed attempt
+ * wipes every field and the user retypes them all, which is painful on a phone.
+ */
+export type AuthState = { error: string; values?: Record<string, string> } | null;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -21,12 +26,17 @@ export async function signup(_prev: AuthState, formData: FormData): Promise<Auth
   const company = String(formData.get("company") ?? "").trim();
   const password = String(formData.get("password") ?? "");
 
-  if (!name) return { error: "Please enter your name." };
-  if (!EMAIL_RE.test(email)) return { error: "Please enter a valid work email." };
-  if (password.length < 8) return { error: "Password must be at least 8 characters." };
+  const fail = (error: string): AuthState => ({
+    error,
+    values: { name, company, email: String(formData.get("email") ?? "").trim() },
+  });
+
+  if (!name) return fail("Please enter your name.");
+  if (!EMAIL_RE.test(email)) return fail("Please enter a valid work email.");
+  if (password.length < 8) return fail("Password must be at least 8 characters.");
 
   const existing = await qOne("SELECT id FROM users WHERE email = $1", [email]);
-  if (existing) return { error: "An account with this email already exists. Try logging in." };
+  if (existing) return fail("An account with this email already exists. Try logging in.");
 
   const userId = crypto.randomUUID();
   const workspaceId = crypto.randomUUID();
@@ -53,7 +63,7 @@ export async function signup(_prev: AuthState, formData: FormData): Promise<Auth
     await runBatch(stmts);
   } catch (err) {
     console.error("signup failed:", err);
-    return { error: "Could not create the account. If you already signed up, try logging in." };
+    return fail("Could not create the account. If you already signed up, try logging in.");
   }
 
   await setSessionCookie(userId);
@@ -70,7 +80,10 @@ export async function login(_prev: AuthState, formData: FormData): Promise<AuthS
   );
 
   if (!user || !verifyPassword(password, user.passwordHash)) {
-    return { error: "Incorrect email or password." };
+    return {
+      error: "Incorrect email or password.",
+      values: { email: String(formData.get("email") ?? "").trim() },
+    };
   }
 
   await setSessionCookie(user.id);

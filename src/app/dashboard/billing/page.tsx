@@ -27,13 +27,13 @@ export default async function BillingPage() {
   const { daysLeft, progress } = trialStatus(user.workspaceCreatedAt, TRIAL_DAYS);
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-5 sm:gap-6">
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Billing</h1>
         <p className="mt-1 text-sm text-muted">Manage your plan and trial.</p>
       </div>
 
-      <section className="gradient-border rounded-2xl bg-surface p-6 sm:p-8">
+      <section className="gradient-border rounded-2xl bg-surface p-5 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <p className="text-xs font-medium tracking-wide text-muted uppercase">Current plan</p>
@@ -61,23 +61,23 @@ export default async function BillingPage() {
         </ul>
       </section>
 
-      <section className="rounded-2xl border border-border bg-surface p-6">
+      <section className="rounded-2xl border border-border bg-surface p-5 sm:p-6">
         <h2 className="text-sm font-semibold">Payment method</h2>
         <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">
           Self-serve checkout (Stripe) is being wired up. Until then your trial
           runs without a card, and upgrades are handled by our team — compare
           plans and pick the one that fits your spend.
         </p>
-        <div className="mt-5 flex flex-wrap gap-3">
+        <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <Link
             href="/#pricing"
-            className="rounded-xl bg-gradient-to-r from-primary to-primary-dark px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-primary/25 transition-all hover:brightness-110"
+            className="rounded-xl bg-gradient-to-r from-primary to-primary-dark px-5 py-3 text-center text-sm font-semibold text-white shadow-lg shadow-primary/25 transition-all hover:brightness-110 sm:py-2.5"
           >
             Compare plans
           </Link>
           <a
             href="mailto:sales@adorbit.example"
-            className="rounded-xl border border-border px-5 py-2.5 text-sm font-semibold transition-colors hover:border-primary/50"
+            className="rounded-xl border border-border px-5 py-3 text-center text-sm font-semibold transition-colors hover:border-primary/50 sm:py-2.5"
           >
             Talk to sales
           </a>

@@ -21,12 +21,12 @@ export default async function DashboardLayout({
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-xl">
-        <div className="flex h-15 items-center gap-4 px-4 py-3 sm:px-6">
-          <Link href="/dashboard" aria-label="AdOrbit dashboard home">
+        <div className="flex h-15 items-center gap-3 px-4 sm:gap-4 sm:px-6">
+          <Link href="/dashboard" aria-label="AdOrbit dashboard home" className="flex h-11 items-center">
             <Logo />
           </Link>
           <span className="hidden text-border sm:inline" aria-hidden="true">/</span>
-          <span className="hidden items-center gap-2 sm:flex">
+          <span className="hidden min-w-0 items-center gap-2 sm:flex">
             <span
               className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-accent text-[11px] font-bold text-white"
               aria-hidden="true"
@@ -35,16 +35,16 @@ export default async function DashboardLayout({
             </span>
             <span className="truncate text-sm font-medium">{user.workspaceName}</span>
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-star/40 bg-star/10 px-2.5 py-0.5 text-[11px] font-semibold text-star">
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-star/40 bg-star/10 px-2.5 py-0.5 text-[11px] font-semibold whitespace-nowrap text-star">
             Demo data
           </span>
 
-          <div className="ml-auto flex items-center gap-3">
-            <span className="hidden text-sm text-muted md:inline">{user.email}</span>
+          <div className="ml-auto flex min-w-0 items-center gap-3">
+            <span className="hidden max-w-[20rem] overflow-hidden text-sm text-ellipsis whitespace-nowrap text-muted lg:block">{user.email}</span>
             <form action={logout}>
               <button
                 type="submit"
-                className="rounded-lg border border-border px-3.5 py-1.5 text-sm font-medium text-muted transition-colors hover:border-muted/50 hover:text-foreground"
+                className="flex h-10 shrink-0 items-center rounded-lg border border-border px-3.5 text-sm font-medium whitespace-nowrap text-muted transition-colors hover:border-muted/50 hover:text-foreground md:h-auto md:py-1.5"
               >
                 Log out
               </button>
@@ -53,7 +53,8 @@ export default async function DashboardLayout({
         </div>
       </header>
 
-      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 py-6 sm:px-6 md:flex-row md:gap-8 md:py-8">
+      {/* Phones: the nav is a fixed bottom tab bar, so the page reserves room for it (plus the home-indicator inset) */}
+      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 pt-5 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:px-6 md:flex-row md:gap-8 md:py-8">
         <aside className="md:w-56 md:shrink-0">
           <p className="mb-2 hidden px-3.5 text-[11px] font-semibold tracking-widest text-muted/70 uppercase md:block">
             Workspace

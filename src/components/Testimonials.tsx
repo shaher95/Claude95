@@ -29,7 +29,7 @@ function initials(name: string) {
 
 export default function Testimonials() {
   return (
-    <section className="bg-surface py-20 sm:py-28">
+    <section className="bg-surface py-16 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl">
@@ -37,10 +37,10 @@ export default function Testimonials() {
           </h2>
         </Reveal>
 
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
+        <div className="mt-10 grid gap-4 sm:mt-14 sm:gap-6 md:grid-cols-3">
           {testimonials.map((testimonial, i) => (
             <Reveal key={testimonial.name} delay={i * 80}>
-              <figure className="flex h-full flex-col justify-between rounded-2xl border border-border bg-background p-8 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/5">
+              <figure className="flex h-full flex-col justify-between rounded-2xl border border-border bg-background p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 sm:p-8 hover:shadow-xl hover:shadow-primary/5">
                 <div>
                   <Stars />
                   <blockquote className="mt-4 text-sm leading-relaxed text-foreground/90">
@@ -54,9 +54,9 @@ export default function Testimonials() {
                   >
                     {initials(testimonial.name)}
                   </span>
-                  <span>
-                    <p className="text-sm font-semibold">{testimonial.name}</p>
-                    <p className="mt-0.5 text-xs text-muted">{testimonial.role}</p>
+                  <span className="min-w-0">
+                    <span className="block text-sm font-semibold">{testimonial.name}</span>
+                    <span className="mt-0.5 block text-xs text-muted">{testimonial.role}</span>
                   </span>
                 </figcaption>
               </figure>

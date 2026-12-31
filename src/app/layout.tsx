@@ -3,6 +3,9 @@ import "./globals.css";
 
 export const viewport: Viewport = {
   themeColor: "#07070f",
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 export const metadata: Metadata = {
