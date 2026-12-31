@@ -33,8 +33,14 @@ export default function Pricing() {
             Pricing that scales with your spend
           </h2>
           <p className="mt-4 text-base text-muted sm:text-lg">
-            Every plan includes all three platforms and a{" "}
-            <span className="whitespace-nowrap">14-day</span> free trial.
+            {/* Phones and tablets: keep "14-day" together when the line wraps. lg+: the original single text run. */}
+            <span className="lg:hidden">
+              Every plan includes all three platforms and a{" "}
+              <span className="whitespace-nowrap">14-day</span> free trial.
+            </span>
+            <span className="hidden lg:inline">
+              Every plan includes all three platforms and a 14-day free trial.
+            </span>
           </p>
 
           <div
@@ -46,7 +52,7 @@ export default function Pricing() {
               type="button"
               onClick={() => setAnnual(false)}
               aria-pressed={!annual}
-              className={`rounded-full px-5 py-2.5 text-sm font-medium transition-colors ${
+              className={`rounded-full px-5 py-2.5 text-sm font-medium transition-colors lg:py-2 ${
                 !annual ? "bg-primary text-white" : "text-muted hover:text-foreground"
               }`}
             >
@@ -56,7 +62,7 @@ export default function Pricing() {
               type="button"
               onClick={() => setAnnual(true)}
               aria-pressed={annual}
-              className={`flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors ${
+              className={`flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors lg:py-2 ${
                 annual ? "bg-primary text-white" : "text-muted hover:text-foreground"
               }`}
             >

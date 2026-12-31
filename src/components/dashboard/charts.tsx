@@ -41,13 +41,13 @@ export function Sparkline({
 }
 
 /**
- * Three drawings of the same chart. SVG text scales with the viewBox, so one
+ * Several drawings of the same chart. SVG text scales with the viewBox, so one
  * layout can't serve every width: the wide one squeezed into a phone renders
  * its labels at ~4px, and the phone one stretched across a tablet renders them
- * at ~22px. Each drawing is sized for a band of chart widths and the figure's
- * container query shows exactly one. From xl up the page gives the chart a
- * fixed ~520px column where the wide drawing is the designed look, so it is
- * pinned there regardless of container width.
+ * at ~22px. Below lg each drawing is sized for a band of chart widths and the
+ * figure's container query shows exactly one. From lg up (the desktop layout)
+ * the `desktop` drawing — the original chart, untouched — is pinned regardless
+ * of container width.
  */
 const TREND_VARIANTS = {
   compact: {
@@ -57,7 +57,8 @@ const TREND_VARIANTS = {
     text: "text-[12px]",
     labelGap: 6,
     axisGap: 7,
-    svgClass: "w-full @min-[25rem]:hidden",
+    separateEndLabels: true,
+    svgClass: "w-full @min-[25rem]:hidden lg:hidden!",
   },
   medium: {
     W: 480,
@@ -66,8 +67,10 @@ const TREND_VARIANTS = {
     text: "text-[12px]",
     labelGap: 7,
     axisGap: 8,
-    svgClass: "hidden w-full @min-[25rem]:block @min-[37.5rem]:hidden xl:hidden!",
+    separateEndLabels: true,
+    svgClass: "hidden w-full @min-[25rem]:block @min-[37.5rem]:hidden lg:hidden!",
   },
+  // Tablets and phones held sideways: the desktop geometry, plus the end-label separation the small drawings have.
   wide: {
     W: 720,
     H: 230,
@@ -75,12 +78,24 @@ const TREND_VARIANTS = {
     text: "text-[11px]",
     labelGap: 7,
     axisGap: 8,
-    svgClass: "hidden w-full @min-[37.5rem]:block xl:block!",
+    separateEndLabels: true,
+    svgClass: "hidden w-full @min-[37.5rem]:block lg:hidden!",
+  },
+  // The original desktop chart: its labels stay exactly where they always were.
+  desktop: {
+    W: 720,
+    H: 230,
+    PAD: { top: 18, right: 56, bottom: 24, left: 46 },
+    text: "text-[11px]",
+    labelGap: 7,
+    axisGap: 8,
+    separateEndLabels: false,
+    svgClass: "hidden w-full lg:block!",
   },
 } as const;
 
 function TrendSvg({ points, variant }: { points: TrendPoint[]; variant: keyof typeof TREND_VARIANTS }) {
-  const { W, H, PAD, text, labelGap, axisGap, svgClass } = TREND_VARIANTS[variant];
+  const { W, H, PAD, text, labelGap, axisGap, separateEndLabels, svgClass } = TREND_VARIANTS[variant];
   const iw = W - PAD.left - PAD.right;
   const ih = H - PAD.top - PAD.bottom;
   // Each drawing needs its own gradient id: a shared id resolves to the first one in the DOM, and a hidden drawing's gradient paints nothing.
@@ -102,11 +117,11 @@ function TrendSvg({ points, variant }: { points: TrendPoint[]; variant: keyof ty
   const lastX = x(points.length - 1);
   const mid = Math.floor(points.length / 2);
 
-  // Keep the two end-point value labels from printing on top of each other when the lines finish close together.
+  // Every drawing except the original desktop one: keep the two end-point value labels from printing on top of each other when the lines finish close together.
   const minLabelGap = 14;
   let spendLabelY = ySpend(last.spend) + 4;
   let convLabelY = yConv(last.conversions) + 4;
-  if (Math.abs(spendLabelY - convLabelY) < minLabelGap) {
+  if (separateEndLabels && Math.abs(spendLabelY - convLabelY) < minLabelGap) {
     const midY = (spendLabelY + convLabelY) / 2;
     const spendOnTop = spendLabelY <= convLabelY;
     spendLabelY = midY + (spendOnTop ? -minLabelGap / 2 : minLabelGap / 2);
@@ -174,6 +189,7 @@ export function TrendChart({ points }: { points: TrendPoint[] }) {
       <TrendSvg points={points} variant="compact" />
       <TrendSvg points={points} variant="medium" />
       <TrendSvg points={points} variant="wide" />
+      <TrendSvg points={points} variant="desktop" />
       <figcaption className="mt-3 flex items-center gap-5 text-xs text-muted">
         <span className="flex items-center gap-2">
           <span className="h-0.5 w-5 rounded bg-primary-light" aria-hidden="true" /> Spend

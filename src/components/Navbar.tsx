@@ -37,7 +37,7 @@ export default function Navbar() {
         aria-hidden="true"
       />
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link href="/" aria-label="AdOrbit home" className="flex h-11 items-center transition-opacity hover:opacity-80">
+        <Link href="/" aria-label="AdOrbit home" className="flex h-11 items-center transition-opacity hover:opacity-80 lg:block lg:h-auto">
           <Logo />
         </Link>
 

@@ -36,6 +36,18 @@ const KPI_ICONS: Record<string, string> = {
   roas: "M4 17l5-6 4 3 6-8m-4.5 0H19v4.5",
 };
 
+function KpiIcon({ path, className = "" }: { path: string; className?: string }) {
+  return (
+    <span
+      className={`flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-primary/20 to-accent/10 text-primary-light ring-1 ring-primary/20 ${className}`}
+    >
+      <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" aria-hidden="true">
+        <path d={path} stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </span>
+  );
+}
+
 const KIND_META: Record<string, { label: string; chip: string; dot: string }> = {
   pause: { label: "Paused", chip: "bg-danger/10 text-danger", dot: "bg-danger" },
   budget: { label: "Budget", chip: "bg-accent/10 text-accent", dot: "bg-accent" },
@@ -140,23 +152,27 @@ export default async function OverviewPage() {
             className="group @container min-w-0 rounded-2xl border border-border bg-surface p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5 sm:p-5"
           >
             {/*
-              The card is narrow on phones AND in the 4-up desktop grid, so its layout keys off its own width:
+              Phones and tablets: the card can be very narrow, so its header keys off the card's own width:
               narrow → icon and trend badge on the top row with the label below; wide (≥16rem) → icon · label · badge inline.
             */}
-            <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2.5">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-primary/20 to-accent/10 text-primary-light ring-1 ring-primary/20">
-                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" aria-hidden="true">
-                  <path d={KPI_ICONS[card.key]} stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </span>
+            <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2.5 lg:hidden">
+              <KpiIcon path={KPI_ICONS[card.key]} className="shrink-0" />
               <p className="order-last w-full truncate text-[11px] font-medium tracking-wide text-muted uppercase @min-[10rem]:text-xs @min-[16rem]:order-none @min-[16rem]:w-auto @min-[16rem]:min-w-0 @min-[16rem]:flex-1">
                 <span className="@min-[10rem]:hidden">{card.short}</span>
                 <span className="hidden @min-[10rem]:inline">{card.label}</span>
               </p>
               {card.delta}
             </div>
-            <p className="mt-1.5 text-xl font-bold tabular-nums @min-[7.5rem]:text-2xl @min-[11rem]:mt-2 @min-[11rem]:text-3xl @min-[16rem]:mt-3">{card.value}</p>
-            <div className="mt-2.5 opacity-80 transition-opacity group-hover:opacity-100 @min-[11rem]:mt-3">
+            {/* Desktop (lg+): the original header, kept exactly as it was before the phone layout existed */}
+            <div className="hidden items-center justify-between gap-2 lg:flex">
+              <span className="flex items-center gap-2">
+                <KpiIcon path={KPI_ICONS[card.key]} />
+                <p className="text-xs font-medium tracking-wide text-muted uppercase">{card.label}</p>
+              </span>
+              {card.delta}
+            </div>
+            <p className="mt-1.5 text-xl font-bold tabular-nums @min-[7.5rem]:text-2xl @min-[11rem]:mt-2 @min-[11rem]:text-3xl @min-[16rem]:mt-3 lg:mt-3! lg:text-3xl!">{card.value}</p>
+            <div className="mt-2.5 opacity-80 transition-opacity group-hover:opacity-100 @min-[11rem]:mt-3 lg:mt-3!">
               <Sparkline values={card.spark} stroke={card.stroke} id={card.key} />
             </div>
           </div>
@@ -187,9 +203,8 @@ export default async function OverviewPage() {
         <section className="min-w-0 rounded-2xl border border-border bg-surface p-4 sm:p-6 xl:col-span-3">
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-sm font-semibold">Automation log</h2>
-            <span className="text-xs text-muted">
-              {log.length} <span className="hidden min-[400px]:inline">most </span>recent actions
-            </span>
+            <span className="text-xs text-muted min-[400px]:hidden">{log.length} recent actions</span>
+            <span className="hidden text-xs text-muted min-[400px]:inline">{log.length} most recent actions</span>
           </div>
           <ul className="mt-3 divide-y divide-border/60">
             {log.map((entry) => {
@@ -208,7 +223,7 @@ export default async function OverviewPage() {
                       </span>
                       <span className="shrink-0 text-xs text-muted tabular-nums sm:order-last">{timeAgo(entry.createdAt)}</span>
                     </span>
-                    <span className="min-w-0 text-sm leading-snug text-foreground/90 sm:flex-1 sm:truncate">{entry.message}</span>
+                    <span className="min-w-0 text-sm leading-snug text-foreground/90 sm:flex-1 sm:truncate lg:leading-5">{entry.message}</span>
                   </span>
                 </li>
               );
@@ -219,7 +234,7 @@ export default async function OverviewPage() {
         <section className="min-w-0 rounded-2xl border border-border bg-surface p-4 sm:p-6 xl:col-span-2">
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-sm font-semibold">Top campaigns by ROAS</h2>
-            <Link href="/dashboard/campaigns" className="-my-3 py-3 text-xs font-semibold text-primary-light hover:underline">
+            <Link href="/dashboard/campaigns" className="-my-3 py-3 text-xs font-semibold text-primary-light hover:underline lg:my-0 lg:py-0">
               View all →
             </Link>
           </div>
@@ -231,8 +246,8 @@ export default async function OverviewPage() {
                   <PlatformIcon platform={campaign.platform} className={`h-4 w-4 ${PLATFORM_COLOR[campaign.platform]}`} />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-sm leading-snug font-medium sm:truncate">{campaign.name}</span>
-                  <span className="mt-0.5 block text-xs text-muted tabular-nums">{fmtMoney(campaign.spend)} spend · 30d</span>
+                  <span className="block text-sm leading-snug font-medium sm:truncate lg:leading-5">{campaign.name}</span>
+                  <span className="mt-0.5 block text-xs text-muted tabular-nums lg:mt-0">{fmtMoney(campaign.spend)} spend · 30d</span>
                 </span>
                 <span
                   className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-bold tabular-nums ${

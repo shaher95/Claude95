@@ -201,10 +201,13 @@ export default async function CampaignsPage() {
         </table>
       </div>
 
-      <p className="text-xs text-muted">
+      <p className="text-xs text-muted lg:hidden">
         Campaign creation and editing launches with live ad-account connections —
-        in demo mode this <span className="lg:hidden">list</span>
-        <span className="hidden lg:inline">table</span> is read-only.
+        in demo mode this list is read-only.
+      </p>
+      <p className="hidden text-xs text-muted lg:block">
+        Campaign creation and editing launches with live ad-account connections —
+        in demo mode this table is read-only.
       </p>
     </div>
   );

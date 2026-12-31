@@ -27,7 +27,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-border bg-surface">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-6">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-6 lg:gap-x-10">
           <div className="col-span-2">
             <Logo />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
@@ -67,12 +67,12 @@ export default function Footer() {
           {columns.map((column) => (
             <nav key={column.heading} aria-label={column.heading}>
               <h3 className="text-sm font-semibold">{column.heading}</h3>
-              <ul className="mt-1.5 flex flex-col sm:mt-4 sm:gap-1">
+              <ul className="mt-1.5 flex flex-col sm:mt-4 sm:gap-1 lg:gap-2.5">
                 {column.links.map((link, i) => (
                   <li key={link}>
                     <a
                       href={column.hrefs[i]}
-                      className="block py-2.5 text-sm text-muted transition-colors hover:text-foreground sm:inline-block sm:py-1"
+                      className="block py-2.5 text-sm text-muted transition-colors hover:text-foreground sm:inline-block sm:py-1 lg:inline lg:py-0"
                     >
                       {link}
                     </a>
@@ -87,7 +87,7 @@ export default function Footer() {
           <p className="text-xs text-muted">
             © {new Date().getFullYear()} AdOrbit, Inc. All rights reserved.
           </p>
-          <p className="text-xs text-balance text-muted">
+          <p className="text-xs text-muted max-lg:text-balance">
             Meta, TikTok, and Snapchat are trademarks of their respective owners.
           </p>
         </div>

@@ -59,10 +59,14 @@ export default function Hero() {
             </a>
           </div>
 
-          <p className="animate-fade-in-up mt-4 text-xs text-balance text-muted [animation-delay:300ms]">
-            <span className="whitespace-nowrap">14-day full-feature trial</span> ·{" "}
-            <span className="whitespace-nowrap">Set up in 2 minutes</span> ·{" "}
-            <span className="whitespace-nowrap">Cancel anytime</span>
+          <p className="animate-fade-in-up mt-4 text-xs text-muted [animation-delay:300ms] max-lg:text-balance">
+            {/* Phones and tablets: break only between phrases. lg+: the original single line. */}
+            <span className="lg:hidden">
+              <span className="whitespace-nowrap">14-day full-feature trial</span> ·{" "}
+              <span className="whitespace-nowrap">Set up in 2 minutes</span> ·{" "}
+              <span className="whitespace-nowrap">Cancel anytime</span>
+            </span>
+            <span className="hidden lg:inline">14-day full-feature trial · Set up in 2 minutes · Cancel anytime</span>
           </p>
 
           <div
@@ -89,7 +93,7 @@ export default function Hero() {
         <DashboardPreview />
 
         <div className="mt-14 overflow-hidden sm:mt-20">
-          <p className="mb-5 text-center text-xs font-semibold tracking-widest text-balance text-muted uppercase sm:mb-6">
+          <p className="mb-5 text-center text-xs font-semibold tracking-widest text-muted uppercase max-lg:text-balance sm:mb-6">
             Trusted by growth teams and agencies
           </p>
           <div className="relative [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">

@@ -73,10 +73,14 @@ export default function DemoCTA() {
             </form>
           )}
 
-          <p className="mt-5 text-xs text-balance text-muted">
-            <span className="whitespace-nowrap">14-day trial</span> ·{" "}
-            <span className="whitespace-nowrap">Full feature access</span> ·{" "}
-            <span className="whitespace-nowrap">Cancel anytime</span>
+          <p className="mt-5 text-xs text-muted max-lg:text-balance">
+            {/* Phones and tablets: break only between phrases. lg+: the original single line. */}
+            <span className="lg:hidden">
+              <span className="whitespace-nowrap">14-day trial</span> ·{" "}
+              <span className="whitespace-nowrap">Full feature access</span> ·{" "}
+              <span className="whitespace-nowrap">Cancel anytime</span>
+            </span>
+            <span className="hidden lg:inline">14-day trial · Full feature access · Cancel anytime</span>
           </p>
         </div>
       </div>

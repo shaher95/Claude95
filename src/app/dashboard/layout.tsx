@@ -22,7 +22,7 @@ export default async function DashboardLayout({
     <div className="flex min-h-dvh flex-col">
       <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-xl">
         <div className="flex h-15 items-center gap-3 px-4 sm:gap-4 sm:px-6">
-          <Link href="/dashboard" aria-label="AdOrbit dashboard home" className="flex h-11 items-center">
+          <Link href="/dashboard" aria-label="AdOrbit dashboard home" className="flex h-11 items-center lg:block lg:h-auto">
             <Logo />
           </Link>
           <span className="hidden text-border sm:inline" aria-hidden="true">/</span>
@@ -40,11 +40,11 @@ export default async function DashboardLayout({
           </span>
 
           <div className="ml-auto flex min-w-0 items-center gap-3">
-            <span className="hidden max-w-[20rem] overflow-hidden text-sm text-ellipsis whitespace-nowrap text-muted lg:block">{user.email}</span>
+            <span className="hidden max-w-[20rem] overflow-hidden text-sm text-ellipsis whitespace-nowrap text-muted lg:block xl:max-w-none">{user.email}</span>
             <form action={logout}>
               <button
                 type="submit"
-                className="flex h-10 shrink-0 items-center rounded-lg border border-border px-3.5 text-sm font-medium whitespace-nowrap text-muted transition-colors hover:border-muted/50 hover:text-foreground md:h-auto md:py-1.5"
+                className="flex h-10 shrink-0 items-center rounded-lg border border-border px-3.5 text-sm font-medium whitespace-nowrap text-muted transition-colors hover:border-muted/50 hover:text-foreground md:h-auto md:py-1.5 lg:inline-block"
               >
                 Log out
               </button>

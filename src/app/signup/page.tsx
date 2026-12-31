@@ -15,7 +15,11 @@ export default async function SignupPage() {
     <AuthShell
       title={
         <>
-          Start your <span className="whitespace-nowrap">14-day</span> free trial
+          {/* Phones and tablets: keep "14-day" together when the title wraps. lg+: the original single text run. */}
+          <span className="lg:hidden">
+            Start your <span className="whitespace-nowrap">14-day</span> free trial
+          </span>
+          <span className="hidden lg:inline">Start your 14-day free trial</span>
         </>
       }
       subtitle="No credit card required. Your workspace comes preloaded with demo data until you connect ad accounts."

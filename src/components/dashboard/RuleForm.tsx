@@ -15,14 +15,27 @@ export default function RuleForm() {
     <form action={formAction} className="flex flex-col gap-4">
       <div className="flex flex-col gap-1.5">
         <label htmlFor="rule-name" className="text-sm font-medium">Rule name</label>
-        <input
-          id="rule-name"
-          name="name"
-          type="text"
-          required
-          placeholder="e.g. Pause high-CPA ad sets"
-          className={inputClass}
-        />
+        {/*
+          The original example is too long for a phone-width field, and a placeholder can't change with the
+          screen size. Below lg the real placeholder is made invisible and a shorter example is drawn in its
+          place while the field is empty; from lg up the original placeholder shows untouched.
+        */}
+        <div className="relative">
+          <input
+            id="rule-name"
+            name="name"
+            type="text"
+            required
+            placeholder="e.g. Pause ad sets 25% over target CPA"
+            className={`${inputClass} peer block max-lg:placeholder:text-transparent`}
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-[15px] hidden max-w-[calc(100%-30px)] items-center overflow-hidden text-base whitespace-nowrap text-foreground/50 peer-placeholder-shown:flex sm:text-sm lg:hidden!"
+          >
+            e.g. Pause high-CPA ad sets
+          </span>
+        </div>
       </div>
 
       {/* Phones: one field per row so no option text is cut off; only the short "is / value" pair shares a row */}

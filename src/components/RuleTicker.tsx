@@ -46,7 +46,7 @@ export default function RuleTicker() {
           <h2 className="text-2xl font-bold tracking-tight text-balance sm:text-3xl">
             Automations you write in plain English
           </h2>
-          <p className="mt-3 text-balance text-muted">
+          <p className="mt-3 text-muted max-lg:text-balance">
             If this, then that — for your ad spend. No scripts, no SQL, no 2am
             dashboard checks.
           </p>

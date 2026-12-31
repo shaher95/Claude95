@@ -78,7 +78,7 @@ export default async function RulesPage() {
             </span>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="leading-snug font-semibold">{rule.name}</h2>
+                <h2 className="leading-snug font-semibold lg:leading-6">{rule.name}</h2>
                 <span
                   className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
                     rule.mode === "auto"
@@ -102,7 +102,7 @@ export default async function RulesPage() {
                   )}
                 </span>
               </div>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted sm:mt-1 sm:leading-normal">{describe(rule)}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted sm:mt-1 sm:leading-normal lg:leading-5">{describe(rule)}</p>
               {rule.lastTriggeredAt && (
                 <p className="mt-1 text-xs text-muted/80">
                   Last triggered {timeAgo(rule.lastTriggeredAt)}

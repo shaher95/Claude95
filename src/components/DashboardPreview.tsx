@@ -63,8 +63,11 @@ export default function DashboardPreview() {
       <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-r from-primary/25 via-accent/10 to-primary/25 blur-2xl sm:-inset-6" />
 
       <div className="relative [perspective:1600px]">
-        {/* Flat on phones: tilting a frame this tall on a narrow screen skews it visibly */}
-        <div className="gradient-border rounded-2xl bg-surface shadow-2xl shadow-black/50 transition-transform duration-500 motion-reduce:transform-none sm:[transform:rotateX(6deg)] sm:hover:[transform:rotateX(2deg)]">
+        {/*
+          Flat on phones: tilting a frame this tall on a narrow screen skews it visibly.
+          max-sm (not sm:) so the tilt, its hover state and the reduced-motion opt-out keep their original order from sm up.
+        */}
+        <div className="gradient-border rounded-2xl bg-surface shadow-2xl shadow-black/50 transition-transform duration-500 [transform:rotateX(6deg)] hover:[transform:rotateX(2deg)] motion-reduce:transform-none max-sm:transform-none">
           {/* Title bar */}
           <div className="flex items-center gap-3 border-b border-border px-4 py-3 sm:px-5">
             <span className="flex gap-1.5">
@@ -148,7 +151,7 @@ export default function DashboardPreview() {
                     <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-border bg-surface">
                       <PlatformIcon platform={row.id} className={`h-3.5 w-3.5 ${row.iconClass}`} />
                     </span>
-                    <span className="line-clamp-2 min-w-0 flex-1 text-left text-xs leading-snug text-foreground/85 sm:block sm:truncate">{row.text}</span>
+                    <span className="line-clamp-2 min-w-0 flex-1 text-left text-xs leading-snug text-foreground/85 sm:block sm:truncate lg:leading-4">{row.text}</span>
                     <span className="shrink-0 text-[11px] text-muted tabular-nums">{row.time}</span>
                   </li>
                 ))}
