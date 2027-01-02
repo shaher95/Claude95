@@ -3,7 +3,6 @@ export type Platform = {
   name: string;
   colorClass: string;
   placements: string[];
-  description: string;
 };
 
 export const platforms: Platform[] = [
@@ -12,87 +11,133 @@ export const platforms: Platform[] = [
     name: "Meta",
     colorClass: "text-meta",
     placements: ["Facebook Feed", "Instagram Reels", "Stories", "Audience Network"],
-    description:
-      "Sync catalogs, launch Advantage+ campaigns, and rebalance budgets across Facebook and Instagram placements automatically.",
   },
   {
     id: "tiktok",
     name: "TikTok",
     colorClass: "text-tiktok",
     placements: ["For You Feed", "Spark Ads", "TopView", "Search Ads"],
-    description:
-      "Rotate creatives before fatigue hits, boost top organic posts as Spark Ads, and scale winning hooks with automated rules.",
   },
   {
     id: "snapchat",
     name: "Snapchat",
     colorClass: "text-snapchat",
     placements: ["Snap Ads", "Story Ads", "Collection Ads", "AR Lenses"],
-    description:
-      "Mirror your best-performing Meta and TikTok campaigns to Snapchat in one click, with bids tuned to Snap's auction.",
   },
 ];
 
-export type Feature = {
+export type StageId = "research" | "creative" | "launch" | "automation" | "reporting";
+
+export type Stage = {
+  /** Also the anchor id of the chapter on the homepage. */
+  id: StageId;
+  /** Short step name, used in the navigation and the step markers. */
+  label: string;
   title: string;
-  description: string;
-  icon: "launch" | "budget" | "creative" | "rules" | "reporting" | "audience";
+  body: string;
+  points: { lead: string; text: string }[];
 };
 
-export const features: Feature[] = [
+/**
+ * The five steps of a campaign, in working order. Research and Create describe
+ * what those screens do today; Launch, Automate and Report carry over the
+ * existing ads copy.
+ */
+export const stages: Stage[] = [
   {
-    icon: "launch",
-    title: "One-click cross-platform launch",
-    description:
-      "Build a campaign once and publish it to Meta, TikTok, and Snapchat simultaneously — formats, placements, and specs adapted per platform.",
+    id: "research",
+    label: "Research",
+    title: "Start with what your competitors just changed",
+    body: "Add the competitors you care about and pick the products to compare. Price intelligence puts their prices beside yours, sorts price drops, promotions and increases by urgency, and suggests a response to each one.",
+    points: [
+      { lead: "Competitor tracking", text: "Follow up to 8 competitors and choose which products to compare." },
+      { lead: "Price alerts", text: "Log your answer to each change: match price, value bundle or premium positioning." },
+      { lead: "Pricing matrix", text: "See every product marked Lowest price, Competitive or Review." },
+    ],
   },
   {
-    icon: "budget",
-    title: "Automated budget reallocation",
-    description:
-      "AdOrbit shifts spend toward the platforms, ad sets, and creatives delivering the best CPA or ROAS — every hour, not every Monday.",
+    id: "creative",
+    label: "Create",
+    title: "Turn the research into a creative brief",
+    body: "The Creative hub keeps the playbook next to the research. Every price change comes with a campaign idea that follows the response you logged, plus the structure and checklists to brief it properly.",
+    points: [
+      { lead: "Platform guide", text: "Audience, age range and budget starting points for choosing where a campaign runs." },
+      { lead: "Funnel template", text: "Top, middle and bottom of funnel, each with its goal, content and metrics." },
+      { lead: "Checklists and UGC scripts", text: "Best practices for video, image and copy, and script patterns to adapt." },
+    ],
   },
   {
-    icon: "creative",
-    title: "Creative fatigue detection",
-    description:
-      "Frequency and CTR-decay monitoring flags tired creatives and rotates fresh variants in automatically before performance drops.",
+    id: "launch",
+    label: "Launch",
+    title: "Build the campaign once, launch on three platforms",
+    body: "Stop juggling three ads managers. AdOrbit speaks each platform’s native API and handles the differences between them for you.",
+    points: [
+      { lead: "One-click cross-platform launch", text: "Publish to Meta, TikTok and Snapchat together, with formats, placements and specs adapted per platform." },
+      { lead: "Audience sync and mirroring", text: "Push CRM segments and lookalikes to every platform, and keep exclusion lists in sync." },
+      { lead: "No rebuild", text: "Connect an ad account and your existing campaigns, ad sets, audiences and pixels come with it." },
+    ],
   },
   {
-    icon: "rules",
-    title: "Custom automation rules",
-    description:
-      "Pause anything above target CPA, duplicate winners, scale budgets on ROAS thresholds — build rules in plain language, no scripts.",
+    id: "automation",
+    label: "Automate",
+    title: "Every ad dollar goes where it converts.",
+    body: "AdOrbit watches your Meta, TikTok & Snapchat campaigns nonstop and rebalances budget toward winning ads every hour — automatically, inside guardrails you set.",
+    points: [
+      { lead: "Automated budget reallocation", text: "Spend shifts toward the platforms, ad sets and creatives with the best CPA or ROAS." },
+      { lead: "Creative fatigue detection", text: "Tired creatives are flagged and fresh variants rotate in before performance drops." },
+      { lead: "Custom automation rules", text: "Pause above target CPA, scale on ROAS thresholds, duplicate winners. No scripts." },
+    ],
   },
   {
-    icon: "reporting",
-    title: "Unified cross-channel reporting",
-    description:
-      "One dashboard for spend, CPA, ROAS, and creative performance across all three platforms, with scheduled reports to Slack or email.",
-  },
-  {
-    icon: "audience",
-    title: "Audience sync & mirroring",
-    description:
-      "Push your CRM segments and lookalikes to every platform at once, and keep exclusion lists in sync so you never waste retargeting spend.",
+    id: "reporting",
+    label: "Report",
+    title: "Report the ROAS, and the market behind it",
+    body: "One dashboard covers spend, CPA, ROAS and creative performance across all three platforms. The competitive intelligence report adds the market side, ready to hand to a client or a manager.",
+    points: [
+      { lead: "Cross-channel dashboard", text: "Spend, conversions, CPA and ROAS for every platform in one view." },
+      { lead: "Competitive intelligence report", text: "An executive summary, key findings, pricing overview and suggested responses." },
+      { lead: "Export it your way", text: "Print or save as PDF, download the CSV, or email a summary." },
+    ],
   },
 ];
 
-export const steps = [
+export type Audience = {
+  id: "agencies" | "in-house" | "ecommerce";
+  title: string;
+  pitch: string;
+  points: string[];
+};
+
+export const audiences: Audience[] = [
   {
-    title: "Connect your ad accounts",
-    description:
-      "OAuth into Meta, TikTok, and Snapchat in under two minutes. AdOrbit imports your campaigns, pixels, and audiences automatically.",
+    id: "agencies",
+    title: "Agencies",
+    pitch: "Walk into the client meeting with the market picture, the plan and the numbers.",
+    points: [
+      "Competitive reports to print, save as PDF or export as CSV",
+      "One repeatable process for every account your team runs",
+      "Automation rules that keep watching budgets after hours",
+    ],
   },
   {
-    title: "Set your targets",
-    description:
-      "Tell AdOrbit your target CPA or ROAS per platform. Import existing rules or start from proven automation templates.",
+    id: "in-house",
+    title: "In-house marketing teams",
+    pitch: "Go from a competitor’s price move to a briefed campaign without switching tools.",
+    points: [
+      "Price alerts sorted by urgency, each with a suggested response",
+      "Campaign ideas that follow the response you logged",
+      "Spend, CPA and ROAS for every platform in one dashboard",
+    ],
   },
   {
-    title: "Launch & let it optimize",
-    description:
-      "Publish cross-platform campaigns in one click. Budgets rebalance, creatives rotate, and underperformers pause — automatically.",
+    id: "ecommerce",
+    title: "E-commerce brands",
+    pitch: "Know where your prices stand before you put budget behind a product.",
+    points: [
+      "Your price beside each competitor’s, product by product",
+      "A clear position on every product: Lowest price, Competitive or Review",
+      "Budget that moves toward the ads that convert",
+    ],
   },
 ];
 
@@ -189,9 +234,19 @@ export const plans: Plan[] = [
 
 export const faqs = [
   {
+    question: "What does AdOrbit cover?",
+    answer:
+      "The whole campaign workflow in one workspace: competitor and price research, a creative hub for planning, campaign launches on Meta, TikTok and Snapchat, automation rules, and reporting. Use all five steps or start with the one you need most.",
+  },
+  {
     question: "Which platforms does AdOrbit support?",
     answer:
       "AdOrbit connects natively to Meta Ads (Facebook & Instagram), TikTok Ads Manager, and Snapchat Ads Manager via their official marketing APIs. Google and LinkedIn support are on our roadmap.",
+  },
+  {
+    question: "Where does the market research data come from?",
+    answer:
+      "During early access, every workspace starts with a sample data set that is clearly labelled in the app. It lets you try the full research workflow: tracking competitors, working through price alerts, logging responses and exporting reports. Live competitor price feeds aren’t connected yet.",
   },
   {
     question: "Do I need to rebuild my existing campaigns?",

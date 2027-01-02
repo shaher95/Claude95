@@ -35,11 +35,11 @@ export default function Pricing() {
           <p className="mt-4 text-base text-muted sm:text-lg">
             {/* Phones and tablets: keep "14-day" together when the line wraps. lg+: the original single text run. */}
             <span className="lg:hidden">
-              Every plan includes all three platforms and a{" "}
+              Every plan includes market research, the creative hub, all three ad platforms and a{" "}
               <span className="whitespace-nowrap">14-day</span> free trial.
             </span>
             <span className="hidden lg:inline">
-              Every plan includes all three platforms and a 14-day free trial.
+              Every plan includes market research, the creative hub, all three ad platforms and a 14-day free trial.
             </span>
           </p>
 

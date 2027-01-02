@@ -38,14 +38,18 @@ function TickerRow({ rules, reverse }: { rules: Ticker[]; reverse?: boolean }) {
   );
 }
 
+/**
+ * Full-width band of example rules. It closes the Automate chapter of the
+ * workflow, so its heading sits one level below that chapter's own.
+ */
 export default function RuleTicker() {
   return (
-    <section aria-label="Example automation rules" className="border-y border-border/60 bg-surface/40 py-12 sm:py-16">
+    <div className="border-y border-border/60 bg-surface/40 py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <h2 className="text-2xl font-bold tracking-tight text-balance sm:text-3xl">
+          <h4 className="text-2xl font-bold tracking-tight text-balance sm:text-3xl">
             Automations you write in plain English
-          </h2>
+          </h4>
           <p className="mt-3 text-muted max-lg:text-balance">
             If this, then that — for your ad spend. No scripts, no SQL, no 2am
             dashboard checks.
@@ -56,6 +60,6 @@ export default function RuleTicker() {
         <TickerRow rules={ROW_A} />
         <TickerRow rules={ROW_B} reverse />
       </div>
-    </section>
+    </div>
   );
 }

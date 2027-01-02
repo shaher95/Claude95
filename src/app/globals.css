@@ -249,6 +249,24 @@ label {
   animation: growX 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* Workflow preview: each step lights up in turn. Applied to an overlay, so only opacity animates. */
+@keyframes stageGlow {
+  0%,
+  26%,
+  100% {
+    opacity: 0;
+  }
+  6%,
+  18% {
+    opacity: 1;
+  }
+}
+
+.animate-stage {
+  opacity: 0;
+  animation: stageGlow 10s ease-in-out infinite;
+}
+
 /* Scroll reveal — only hides content when JS is present (html.js) */
 html.js .reveal {
   opacity: 0;
@@ -276,7 +294,8 @@ html.js .reveal.is-visible {
   .animate-marquee-reverse,
   .animate-aurora,
   .animate-floaty,
-  .animate-grow-x {
+  .animate-grow-x,
+  .animate-stage {
     animation: none !important;
   }
 }

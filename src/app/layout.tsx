@@ -9,15 +9,15 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "AdOrbit | Automate Your Social Ads on Meta, TikTok & Snapchat",
+  title: "AdOrbit | Full-Stack Marketing Platform: From Research to ROAS",
   description:
-    "AdOrbit is the B2B platform that automates campaign launches, budget optimization, and creative testing across Meta, TikTok, and Snapchat — from one dashboard.",
+    "Full-stack marketing platform for agencies and marketers: competitor research, creative planning, Meta, TikTok and Snapchat launches, automation and reporting.",
   keywords:
-    "social media ads automation, Meta ads, TikTok ads, Snapchat ads, B2B ad platform, budget optimization, creative testing",
+    "full-stack marketing platform, marketing workflow software, competitor research, price intelligence, creative planning, social media ads automation, Meta ads, TikTok ads, Snapchat ads, marketing reporting, agency marketing software",
   openGraph: {
-    title: "AdOrbit | Social Ads Automation for Meta, TikTok & Snapchat",
+    title: "AdOrbit | Full-Stack Marketing Platform: From Research to ROAS",
     description:
-      "Launch, optimize, and scale paid social campaigns across three platforms from one dashboard.",
+      "Research competitors, plan the creative, launch on Meta, TikTok and Snapchat, automate budgets and report the results in one workspace.",
     type: "website",
   },
 };

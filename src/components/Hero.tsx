@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { trustedBy } from "@/data/site";
-import DashboardPreview from "./DashboardPreview";
+import WorkflowPreview from "./WorkflowPreview";
 
 export default function Hero() {
   return (
@@ -25,20 +25,20 @@ export default function Hero() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:animate-none" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
             </span>
-            <span className="sm:hidden">Early access · 3 platforms, 1 autopilot</span>
-            <span className="hidden sm:inline">Early access · One autopilot for all three ad platforms</span>
+            <span className="sm:hidden">Early access · Full-stack marketing</span>
+            <span className="hidden sm:inline">Early access · The full-stack marketing platform</span>
           </p>
 
           <h1 className="animate-fade-in-up text-4xl leading-[1.12] font-bold tracking-tight text-balance sm:text-6xl sm:leading-[1.08]">
-            Every ad dollar goes{" "}
-            <span className="text-gradient">where it converts.</span>
+            Your whole campaign,{" "}
+            <span className="text-gradient">from research to ROAS.</span>
           </h1>
 
-          <p className="animate-fade-in-up mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted [animation-delay:100ms] sm:mt-6 sm:text-lg">
-            AdOrbit watches your Meta, TikTok & Snapchat campaigns nonstop and
-            rebalances budget toward winning ads every hour — automatically,
-            inside guardrails you set. No more spend burning on ads that
-            stopped working.
+          <p className="animate-fade-in-up mx-auto mt-5 max-w-2xl text-base leading-relaxed text-pretty text-muted [animation-delay:100ms] sm:mt-6 sm:text-lg">
+            AdOrbit is the full-stack marketing platform for agencies and
+            in-house marketers. Track competitors and prices, plan the
+            creative, launch on Meta, TikTok & Snapchat, then let automation
+            move budget to what converts — all in one workspace.
           </p>
 
           <div className="animate-fade-in-up mt-8 flex flex-col items-center justify-center gap-3 sm:mt-10 sm:flex-row sm:gap-4 [animation-delay:200ms]">
@@ -52,10 +52,10 @@ export default function Hero() {
               </span>
             </Link>
             <a
-              href="#how-it-works"
+              href="#workflow"
               className="w-full rounded-xl border border-border bg-surface/80 px-8 py-3.5 text-base font-semibold backdrop-blur transition-colors hover:border-primary/50 hover:bg-surface-raised sm:w-auto"
             >
-              See how it works
+              See the workflow
             </a>
           </div>
 
@@ -68,29 +68,9 @@ export default function Hero() {
             </span>
             <span className="hidden lg:inline">14-day full-feature trial · Set up in 2 minutes · Cancel anytime</span>
           </p>
-
-          <div
-            className="animate-fade-in-up mt-7 flex flex-wrap items-center justify-center gap-2 [animation-delay:350ms] sm:mt-8 sm:gap-2.5"
-            aria-label="Example automation rules"
-          >
-            {[
-              { cond: "if CPA > target", then: "pause ad set" },
-              { cond: "if ROAS > 3.5×", then: "scale budget +20%" },
-              { cond: "if frequency > 4", then: "rotate creative" },
-            ].map((rule) => (
-              <span
-                key={rule.cond}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface/70 px-3 py-1.5 font-mono text-[11px] text-muted backdrop-blur transition-colors hover:border-primary/40 hover:text-foreground"
-              >
-                <span className="text-primary-light">{rule.cond}</span>
-                <span aria-hidden="true">→</span>
-                <span className="text-accent">{rule.then}</span>
-              </span>
-            ))}
-          </div>
         </div>
 
-        <DashboardPreview />
+        <WorkflowPreview />
 
         <div className="mt-14 overflow-hidden sm:mt-20">
           <p className="mb-5 text-center text-xs font-semibold tracking-widest text-muted uppercase max-lg:text-balance sm:mb-6">

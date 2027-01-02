@@ -1,9 +1,8 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import Platforms from "@/components/Platforms";
-import RuleTicker from "@/components/RuleTicker";
-import Features from "@/components/Features";
-import HowItWorks from "@/components/HowItWorks";
+import Workflow from "@/components/Workflow";
+import Audiences from "@/components/Audiences";
+import Stats from "@/components/Stats";
 import Testimonials from "@/components/Testimonials";
 import Pricing from "@/components/Pricing";
 import FAQ from "@/components/FAQ";
@@ -13,13 +12,19 @@ import Footer from "@/components/Footer";
 export default function Home() {
   return (
     <>
+      {/* Keyboard users can jump past the navigation; it stays off screen until it has focus. */}
+      <a
+        href="#main"
+        className="fixed top-3 left-4 z-[60] -translate-y-24 rounded-lg bg-primary-dark px-4 py-3 text-sm font-semibold text-white shadow-lg focus:translate-y-0"
+      >
+        Skip to content
+      </a>
       <Navbar />
-      <main>
+      <main id="main" className="scroll-mt-16">
         <Hero />
-        <Platforms />
-        <RuleTicker />
-        <Features />
-        <HowItWorks />
+        <Workflow />
+        <Audiences />
+        <Stats />
         <Testimonials />
         <Pricing />
         <FAQ />

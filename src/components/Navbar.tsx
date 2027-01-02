@@ -5,9 +5,9 @@ import Link from "next/link";
 import Logo from "./Logo";
 
 const navLinks = [
-  { href: "#platforms", label: "Platforms" },
-  { href: "#features", label: "Features" },
-  { href: "#how-it-works", label: "How it works" },
+  { href: "#workflow", label: "Workflow" },
+  { href: "#research", label: "Research" },
+  { href: "#automation", label: "Automation" },
   { href: "#pricing", label: "Pricing" },
   { href: "#faq", label: "FAQ" },
 ];
@@ -41,7 +41,7 @@ export default function Navbar() {
           <Logo />
         </Link>
 
-        <ul className="hidden items-center gap-7 md:flex">
+        <ul className="hidden items-center gap-5 md:flex lg:gap-7">
           {navLinks.map((link) => (
             <li key={link.href}>
               <a

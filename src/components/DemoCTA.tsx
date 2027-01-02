@@ -16,11 +16,11 @@ export default function DemoCTA() {
       <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="gradient-border rounded-3xl bg-surface/90 px-5 py-10 text-center shadow-2xl shadow-black/40 backdrop-blur sm:px-14 sm:py-14">
           <h2 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl">
-            Put your ads on <span className="text-gradient">autopilot</span> this week
+            Take your next campaign <span className="text-gradient">from research to ROAS</span>
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-            Start a free trial or book a 20-minute demo — we&apos;ll connect your
-            accounts and build your first automation live on the call.
+            Start a free trial or book a 20-minute demo — we&apos;ll walk the five
+            steps with you, from your first competitor to your first automation.
           </p>
 
           {submitted ? (

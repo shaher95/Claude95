@@ -3,8 +3,8 @@ import Logo from "./Logo";
 const columns = [
   {
     heading: "Product",
-    links: ["Platforms", "Features", "How it works", "Pricing", "FAQ"],
-    hrefs: ["#platforms", "#features", "#how-it-works", "#pricing", "#faq"],
+    links: ["Research", "Creative hub", "Launch", "Automation", "Reporting", "Pricing", "FAQ"],
+    hrefs: ["#research", "#creative", "#launch", "#automation", "#reporting", "#pricing", "#faq"],
   },
   {
     heading: "Company",
@@ -31,8 +31,9 @@ export default function Footer() {
           <div className="col-span-2">
             <Logo />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
-              The B2B platform for automating paid social across Meta, TikTok,
-              and Snapchat.
+              The full-stack marketing platform for agencies and marketers:
+              research, creative, launch, automation and reporting in one
+              workspace.
             </p>
             <ul className="mt-5 flex gap-3">
               {[
