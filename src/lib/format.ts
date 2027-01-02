@@ -49,3 +49,25 @@ export function timeAgo(iso: string): string {
   if (hours < 24) return `${hours}h ago`;
   return `${Math.round(hours / 24)}d ago`;
 }
+
+/** Money from integer cents, always with cents: 7649 → "$76.49". */
+export function fmtCents(cents: number): string {
+  return fmtMoney(cents / 100, 2);
+}
+
+/** Signed whole-number percent with a real minus sign: -15 → "−15%", 25 → "+25%". */
+export function fmtPct(pct: number, digits = 0): string {
+  const rounded = Number(pct.toFixed(digits));
+  const sign = rounded > 0 ? "+" : rounded < 0 ? "−" : "";
+  return `${sign}${Math.abs(rounded).toFixed(digits)}%`;
+}
+
+/** Calendar date for reports: "Jan 2, 2027" (UTC, so server and print agree). */
+export function fmtDate(iso: string): string {
+  return new Date(iso).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+}

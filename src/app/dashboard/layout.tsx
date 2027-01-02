@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import Logo from "@/components/Logo";
-import SidebarNav from "@/components/dashboard/SidebarNav";
+import SidebarNav, { ProductSwitch } from "@/components/dashboard/SidebarNav";
 import { getSessionUser } from "@/lib/auth";
 import { logout } from "@/lib/actions/auth";
 
@@ -20,7 +20,7 @@ export default async function DashboardLayout({
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-xl print:hidden">
         <div className="flex h-15 items-center gap-3 px-4 sm:gap-4 sm:px-6">
           <Link href="/dashboard" aria-label="AdOrbit dashboard home" className="flex h-11 items-center lg:block lg:h-auto">
             <Logo />
@@ -54,10 +54,11 @@ export default async function DashboardLayout({
       </header>
 
       {/* Phones: the nav is a fixed bottom tab bar, so the page reserves room for it (plus the home-indicator inset) */}
-      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 pt-5 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:px-6 md:flex-row md:gap-8 md:py-8">
-        <aside className="md:w-56 md:shrink-0">
-          <p className="mb-2 hidden px-3.5 text-[11px] font-semibold tracking-widest text-muted/70 uppercase md:block">
-            Workspace
+      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 pt-5 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:px-6 md:flex-row md:gap-8 md:py-8 print:max-w-none print:p-0">
+        <aside className="md:w-56 md:shrink-0 print:hidden">
+          <ProductSwitch />
+          <p className="mb-2 hidden px-3.5 text-[11px] font-semibold tracking-widest text-muted/75 uppercase md:block">
+            Ads automation
           </p>
           <SidebarNav />
           <div className="gradient-border mt-6 hidden rounded-xl bg-surface p-4 md:block">

@@ -94,6 +94,57 @@ const SCHEMA: string[] = [
     created_at TEXT NOT NULL
   )`,
   `CREATE INDEX IF NOT EXISTS idx_log_ws ON automation_log(workspace_id, created_at DESC)`,
+
+  // ---- Market research ----
+  // One row per workspace once its sample data exists, so a workspace that has
+  // removed every competitor is never re-seeded.
+  `CREATE TABLE IF NOT EXISTS research_state (
+    workspace_id TEXT PRIMARY KEY REFERENCES workspaces(id),
+    seeded_at TEXT NOT NULL
+  )`,
+  `CREATE TABLE IF NOT EXISTS research_competitors (
+    id TEXT PRIMARY KEY,
+    workspace_id TEXT NOT NULL REFERENCES workspaces(id),
+    name TEXT NOT NULL,
+    domain TEXT NOT NULL,
+    category TEXT NOT NULL,
+    is_sample INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_rcomp_ws ON research_competitors(workspace_id, created_at)`,
+  `CREATE TABLE IF NOT EXISTS research_products (
+    id TEXT PRIMARY KEY,
+    workspace_id TEXT NOT NULL REFERENCES workspaces(id),
+    name TEXT NOT NULL,
+    sku TEXT NOT NULL,
+    price_cents INTEGER NOT NULL,
+    tracked INTEGER NOT NULL DEFAULT 0,
+    position INTEGER NOT NULL DEFAULT 0
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_rprod_ws ON research_products(workspace_id, position)`,
+  `CREATE TABLE IF NOT EXISTS research_prices (
+    competitor_id TEXT NOT NULL REFERENCES research_competitors(id) ON DELETE CASCADE,
+    product_id TEXT NOT NULL REFERENCES research_products(id) ON DELETE CASCADE,
+    price_cents INTEGER NOT NULL,
+    updated_at TEXT NOT NULL,
+    PRIMARY KEY (competitor_id, product_id)
+  )`,
+  `CREATE TABLE IF NOT EXISTS research_alerts (
+    id TEXT PRIMARY KEY,
+    workspace_id TEXT NOT NULL REFERENCES workspaces(id),
+    competitor_id TEXT NOT NULL REFERENCES research_competitors(id) ON DELETE CASCADE,
+    product_id TEXT NOT NULL REFERENCES research_products(id) ON DELETE CASCADE,
+    kind TEXT NOT NULL CHECK (kind IN ('price_drop','promotion','price_increase')),
+    severity TEXT NOT NULL CHECK (severity IN ('high','low')),
+    previous_cents INTEGER NOT NULL,
+    new_cents INTEGER NOT NULL,
+    impact TEXT,
+    detected_at TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open','resolved')),
+    response TEXT CHECK (response IN ('match','bundle','premium','none')),
+    resolved_at TEXT
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_ralert_ws ON research_alerts(workspace_id, detected_at DESC)`,
 ];
 
 interface Backend {

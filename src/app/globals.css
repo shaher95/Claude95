@@ -17,6 +17,7 @@
   --tiktok: #ff2c55;
   --snapchat: #fffc00;
   --star: #f6c052;
+  --star-dark: #d28e05;
   --danger: #f4506a;
 }
 
@@ -37,6 +38,7 @@
   --color-tiktok: var(--tiktok);
   --color-snapchat: var(--snapchat);
   --color-star: var(--star);
+  --color-star-dark: var(--star-dark);
   --color-danger: var(--danger);
   --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-mono: ui-monospace, "SF Mono", monospace;
@@ -276,5 +278,21 @@ html.js .reveal.is-visible {
   .animate-floaty,
   .animate-grow-x {
     animation: none !important;
+  }
+}
+
+/* Printing a report: white paper, real colours on chips, no app chrome (that is hidden with print:hidden). */
+@page {
+  margin: 14mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+  }
+  .print-exact {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 }

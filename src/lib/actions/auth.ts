@@ -10,6 +10,7 @@ import {
   verifyPassword,
 } from "@/lib/auth";
 import { buildSeedStatements } from "@/lib/seed";
+import { researchSeedStatements } from "@/lib/research";
 
 /**
  * `values` echoes back what was typed (never the password). React resets a form
@@ -57,6 +58,7 @@ export async function signup(_prev: AuthState, formData: FormData): Promise<Auth
       params: [workspaceId, userId],
     },
     ...buildSeedStatements(workspaceId),
+    ...researchSeedStatements(workspaceId),
   ];
 
   try {
